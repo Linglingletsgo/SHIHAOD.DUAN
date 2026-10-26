@@ -108,7 +108,7 @@ export default function AboutPage() {
 
                 {/* LinkedIn */}
                 <motion.a
-                  href="https://www.linkedin.com/in/shihao-duan-030273355?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+                  href="https://www.linkedin.com/in/dominicduan/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-3 text-zinc-300 hover:text-white transition-colors group"
