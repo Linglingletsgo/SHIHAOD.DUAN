@@ -12,6 +12,8 @@ interface PDFViewerProps {
   description?: string;
   pdfUrl?: string;
   videoUrl?: string;
+  /** 视频加载前显示的画面 */
+  videoPoster?: string;
   processFiles?: ProcessFile[];
 }
 
@@ -20,6 +22,7 @@ const PDFViewer = ({
   title,
   description,
   videoUrl,
+  videoPoster,
   processFiles = []
 }: PDFViewerProps) => {
   return (
@@ -104,12 +107,10 @@ const PDFViewer = ({
                     controls
                     controlsList="nodownload nofullscreen noremoteplayback"
                     className="w-full rounded-lg shadow-lg"
-                    poster="/images/video-poster.jpg"
+                    poster={videoPoster}
                     preload="metadata"
                   >
                     <source src={videoUrl} type="video/mp4" />
-                    <source src={videoUrl} type="video/quicktime" />
-                    <source src={videoUrl} type="video/x-msvideo" />
                     您的浏览器不支持视频播放。
                   </video>
                 </div>

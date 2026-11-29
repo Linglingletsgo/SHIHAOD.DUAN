@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // 首页作品大图用 90，模糊背景用 50，其余默认 75
   images: {
     qualities: [50, 75, 90],
+    // 优先给支持的浏览器 AVIF（比 WebP 再小 20–30%），其余用 WebP
+    formats: ['image/avif', 'image/webp'],
     // 封面地址带 ?v=修改时间：替换同名文件后地址会变，图片压缩缓存不会再给旧图
     localPatterns: [{ pathname: '/**' }],
   },

@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 /**
  * 人像：从原图 ~/cover-sources/about/photo.JPG 调色导出（单色 + 暖色部分染成砖红）。
- * 调色脚本在 ~/cover-sources/about/grade.py：python3 grade.py photo.JPG portrait-mono-brick.jpg B 1600
+ * 调色脚本在 ~/cover-sources/about/grade.py：python3 grade.py photo.JPG portrait-mono-brick.jpg B 1600（再转成 .webp）
  */
 // 换调色版本时用新文件名（图片压缩缓存按文件名记，同名替换会继续显示旧图）
-const PORTRAIT = '/images/about/portrait-mono-brick.jpg';
+const PORTRAIT = '/images/about/portrait-mono-brick.webp';
 
 /** 和作品页悬停预览同一套「分析框」：细外框 + 四角加粗角标 + 四边中点刻度 + 上下读数 */
 function PortraitFrame() {

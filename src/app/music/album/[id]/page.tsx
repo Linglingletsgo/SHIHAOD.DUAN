@@ -12,7 +12,7 @@ const albumsData = {
     id: 1,
     title: 'OFF THE KEY',
     artist: '张嗣泳',
-    cover: '/images/OFF THE KEY.png',
+    cover: '/images/OFF THE KEY.webp',
     year: '2022',
     description: 'OFF THE KEY 疏于人群',
     songs: [
@@ -97,7 +97,7 @@ I only got one shot
     id: 2,
     title: 'Hang out with me',
     artist: '张嗣泳',
-    cover: '/images/Hang out with me.png',
+    cover: '/images/Hang out with me.webp',
     year: '2022',
     description: '出去走走  远离凡俗',
     songs: [
@@ -168,7 +168,7 @@ Could you please hang out with me
     id: 3,
     title: '夜空独奏艺术家',
     artist: '2022-08-27',
-    cover: '/images/yekongduzou.png',
+    cover: '/images/yekongduzou.webp',
     year: '2022',
     description: ' I\'m trying to figure out. ',
     songs: [
@@ -464,7 +464,7 @@ Gotta boom boom gotta roll roll
     id: 4,
     title: '随风百尺楼',
     artist: '张嗣泳',
-    cover: '/images/suifengbaichilou.png',
+    cover: '/images/suifengbaichilou.webp',
     year: '2022',
     description: '“这次不会继续躲在楼上观景观。”',
     songs: [
@@ -513,7 +513,7 @@ Gotta boom boom gotta roll roll
     id: 5,
     title: 'Ego to Ego',
     artist: '张嗣泳',
-    cover: '/images/Ego to Ego.png',
+    cover: '/images/Ego to Ego.webp',
     year: '2023',
     description: '“你眼泪滴的彩虹像是和神立的约。”',
     songs: [
@@ -590,7 +590,7 @@ Gotta boom boom gotta roll roll
     id: 6,
     title: '要进窄门',
     artist: '张嗣泳',
-    cover: '/images/zhaimen.png',
+    cover: '/images/zhaimen.webp',
     year: '2023',
     description: 'My jesus 提醒我要进窄门',
     songs: [
@@ -642,7 +642,7 @@ Oh my jesus 提醒我要进窄门` // TODO: 用户可以在这里编辑歌词
     id: 7,
     title: '五联 Freestyle',
     artist: '张嗣泳',
-    cover: '/images/wulian.png',
+    cover: '/images/wulian.webp',
     year: '2024',
     description: '“我和你没办法分离这情况没办法预演。”',
     songs: [
@@ -697,7 +697,7 @@ Be the best writer 不止是在华语届
     id: 8,
     title: '我的心骄荣自满',
     artist: '张嗣泳',
-    cover: '/images/wodexinjiaorongziman.png',
+    cover: '/images/wodexinjiaorongziman.webp',
     year: '2025',
     description: '“不在这敲锣打鼓，以后我漂泊四海，不理解他们的苦痛我的心骄荣自满。”',
     songs: [
@@ -1018,7 +1018,7 @@ Memory be like Lollipop
     id: 9,
     title: '冬村 Freestyle',
     artist: '张嗣泳',
-    cover: '/images/dongcun.png',
+    cover: '/images/dongcun.webp',
     year: '2026',
     description: 'Attention is all you need.',
     songs: [

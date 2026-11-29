@@ -47,6 +47,7 @@ export default function CoverMedia({ cover, alt, fill, className = '', style, si
  * 静音循环的视频：只在进入视口时播放，离开就暂停，避免一页同时解码好几路视频。
  * 多段视频（playlist）时叠放在一起：当前这段播完就切到下一段，最后一段播完回到第一段。
  * 下一段提前预加载，切换时直接显示，不会闪黑。
+ * 懒加载：离视口还有半屏以上时不给视频地址（只显示占位图），一页好几个视频不会一打开就全部下载。
  */
 function CoverVideo({ cover, alt, fill, className, style, onLoad }: Omit<Props, 'sizes' | 'quality' | 'priority' | 'still'>) {
   const sources = cover.playlist ?? [cover.src];
@@ -55,6 +56,27 @@ function CoverVideo({ cover, alt, fill, className, style, onLoad }: Omit<Props, 
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const inView = useRef(false);
   const [active, setActive] = useState(0);
+  const [near, setNear] = useState(false);
+
+  // 接近视口（上下半屏以内）才开始加载；加载过就保持
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || near) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setNear(true);
+      },
+      { rootMargin: '50% 0px' },
+    );
+    observer.observe(wrapper);
+    return () => observer.disconnect();
+  }, [near]);
+
+  // 刚拿到视频地址时，如果已经在视口里就直接开始播放
+  useEffect(() => {
+    if (near && inView.current) videoRefs.current[active]?.play().catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 只在 near 变化时补一次播放
+  }, [near]);
 
   // 进出视口：播放 / 暂停当前这段
   useEffect(() => {
@@ -98,7 +120,7 @@ function CoverVideo({ cover, alt, fill, className, style, onLoad }: Omit<Props, 
           ref={(el) => {
             videoRefs.current[i] = el;
           }}
-          src={src}
+          src={near ? src : undefined}
           // 占位图只配给第一段，其余段在被切到之前已经预加载好了
           poster={i === 0 ? cover.poster : undefined}
           aria-label={i === 0 && alt ? alt : undefined}
@@ -106,7 +128,7 @@ function CoverVideo({ cover, alt, fill, className, style, onLoad }: Omit<Props, 
           muted
           loop={!multi}
           playsInline
-          preload={i === active || i === next ? 'auto' : 'metadata'}
+          preload={!near ? 'none' : i === active || i === next ? 'auto' : 'metadata'}
           // 第一段（非铺满时）留在文档流里撑开尺寸，其余叠在它上面
           className={`${fill || i > 0 ? 'absolute inset-0 h-full w-full' : ''} ${className} transition-opacity duration-150 ${i === active ? 'opacity-100' : 'opacity-0'}`}
           style={style}
