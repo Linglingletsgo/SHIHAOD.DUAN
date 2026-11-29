@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { disciplineIdsBySkillId, domains, experienceById, knowledgeById, skillEvidenceBySkillId, skills, toolById } from '@/data/skills';
+import { disciplineIdsBySkillId, domains, experienceById, knowledgeById, skillEvidenceBySkillId, skills, skillsUpdatedAt, toolById } from '@/data/skills';
 import type { BilingualText, Experience, SkillEvidence, SkillTool } from '@/data/skills/types';
 import DisciplineFilter from './DisciplineFilter';
 
@@ -23,6 +23,20 @@ function EvidenceSentence({ evidence, experience }: { evidence: SkillEvidence; e
   })}</>;
 }
 
+/** 最后更新日期：中文「2026 年 8 月 31 日」，英文「31 August 2026」 */
+function UpdatedAt({ date }: { date: string }) {
+  const [year, month, day] = date.split('-').map(Number);
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return (
+    <p className="mt-6 font-mono text-xs uppercase tracking-widest text-zinc-500">
+      <time dateTime={date}>
+        <span data-content-locale="zh">最后更新 {year} 年 {month} 月 {day} 日</span>
+        <span data-content-locale="en">Last updated {day} {months[month - 1]} {year}</span>
+      </time>
+    </p>
+  );
+}
+
 function ToolName({ tool }: { tool: SkillTool }) {
   return tool.label ? <LocalizedText text={tool.label} /> : tool.name;
 }
@@ -36,6 +50,7 @@ export default function SkillsContent() {
           <span data-content-locale="zh">我的跨学科知识与能力难以通过单一作品或履历完整呈现，因此，我构建了这套连接技能、知识、工具与实践经历的能力索引。</span>
           <span data-content-locale="en">My interdisciplinary knowledge and capabilities cannot be fully represented by a single project or résumé, so I created this index to connect my skills, knowledge, tools and practical experience.</span>
         </p>
+        <UpdatedAt date={skillsUpdatedAt} />
       </header>
 
       <DisciplineFilter />

@@ -18,6 +18,9 @@
 
 # misc
 .DS_Store
+# macOS 在网络共享上生成的附属文件，以及 Samba 删除占用中的文件时留下的占位文件
+._*
+.smbdelete*
 *.pem
 
 # debug
@@ -106,3 +109,6 @@ temp/
 # Large files (over 50MB) - old files
 public/videos/huan.mp4
 public/videos/WaveSync.mp4
+
+# Local migration snapshots
+/.migration/

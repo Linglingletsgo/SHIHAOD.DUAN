@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import TextType from "@/components/TextType";
 import LiquidEther from "@/components/LiquidEther";
 
-const liquidEtherColors = ['#FFFFFF', '#FAFAFA', '#E4E4E7', '#C4C4CC', '#FFFFFF'];
+const liquidEtherColors = ['#000000', '#1A1A1A', '#4A4A4A', '#8A8A8A', '#000000'];
 const textTypeVariableSpeed = { min: 80, max: 120 };
 const handleSentenceComplete = () => {};
 

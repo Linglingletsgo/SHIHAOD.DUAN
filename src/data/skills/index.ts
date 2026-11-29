@@ -4,6 +4,7 @@ import experienceData from './experiences.json';
 import skillDisciplineData from './skill-disciplines.json';
 import skillEvidenceData from './skill-evidence.json';
 import knowledgeData from './knowledge.json';
+import metaData from './meta.json';
 import skillData from './skills.json';
 import toolData from './tools.json';
 import type { Discipline, Domain, Experience, Knowledge, Skill, SkillDiscipline, SkillEvidence, SkillTool } from './types';
@@ -16,6 +17,8 @@ export const knowledge = knowledgeData as unknown as readonly Knowledge[];
 export const skills = skillData as unknown as readonly Skill[];
 export const skillDisciplines = skillDisciplineData as unknown as readonly SkillDiscipline[];
 export const tools = toolData as unknown as readonly SkillTool[];
+/** 技能数据最后一次更新的日期（YYYY-MM-DD），显示在技能页顶部；改动技能数据时一并更新 */
+export const skillsUpdatedAt: string = metaData.updatedAt;
 
 export const domainById = new Map(domains.map((item) => [item.id, item]));
 export const disciplineById = new Map(disciplines.map((item) => [item.id, item]));
