@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 
 const navItems = [
   { href: '/home', label: '首页 HOME' },
+  { href: '/works', label: '作品 WORKS' },
   { href: '/skills', label: '技能 SKILLS' },
   { href: '/about', label: '关于 ABOUT' },
 ];
@@ -14,10 +15,13 @@ const navItems = [
 const Navigation = () => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // 首页和作品页：菜单栏不填底色，只保留索引文字
+  const bare = pathname === '/home' || pathname === '/works';
+  const activeClass = bare ? 'text-zinc-100 underline underline-offset-8' : 'bg-zinc-800 text-zinc-100';
 
   return (
-    <motion.nav 
-      className="bg-transparent"
+    <motion.nav
+      className={`sticky top-0 z-50 ${bare && !isMenuOpen ? '' : 'bg-black/85 backdrop-blur-md'}`}
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
@@ -59,7 +63,7 @@ const Navigation = () => {
                   href={item.href}
                   className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                     pathname === item.href
-                      ? 'bg-zinc-800 text-zinc-100'
+                      ? activeClass
                       : 'text-zinc-300 hover:text-white hover:bg-zinc-800/60'
                   }`}
                 >
@@ -79,7 +83,7 @@ const Navigation = () => {
                 onClick={() => setIsMenuOpen(false)}
                 className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                   pathname === item.href
-                    ? 'bg-zinc-800 text-zinc-100'
+                    ? activeClass
                     : 'text-zinc-300 hover:bg-zinc-800/60 hover:text-white'
                 }`}
               >

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ConditionalNavigation from "@/components/ConditionalNavigation";
-import SplashCursor from "@/components/SplashCursor";
 import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
@@ -34,13 +33,6 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         <div className={`${geistSans.variable} ${geistMono.variable}`}>
-          <SplashCursor 
-            SPLAT_RADIUS={0.01}
-            SPLAT_FORCE={1000}
-            DENSITY_DISSIPATION={3.0}
-            VELOCITY_DISSIPATION={2.0}
-            COLOR_UPDATE_SPEED={3}
-          />
           <ConditionalNavigation />
           <main>{children}</main>
           <Analytics />

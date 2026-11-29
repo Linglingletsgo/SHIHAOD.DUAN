@@ -13,6 +13,7 @@ Read this reference when converting approved raw material into the structured Sk
 - `src/data/skills/experiences.json`: projects, work, education, and practice; `href` is optional and must be approved.
 - `src/data/skills/skill-evidence.json`: at most one public evidence sentence per skill.
 - `src/data/skills/skill-disciplines.json`: exactly one mapping entry per skill, containing one or more public disciplines.
+- `src/data/skills/meta.json`: `updatedAt` (`YYYY-MM-DD`), the last-updated date shown on the Skills page; set it whenever skills data changes.
 - `src/data/skills/types.ts`: TypeScript unions and record shapes.
 - `scripts/skills-data.mjs`: authoritative relationship and content validation.
 - `scripts/skills-data.test.mjs`: durable project invariants and production-manifest tests.

@@ -1,9 +1,32 @@
 @import "tailwindcss";
 
+/*
+ * 浅色预览：把 black/white 和 zinc 灰阶整体反转。
+ * 页面里的类名不变（bg-black = 灰白底，text-zinc-100 = 近黑字），层级关系保持。
+ * 撤回只需删除这个 @theme 块并恢复下面的 --background / --foreground。
+ */
+@theme {
+  --color-black: #e5e5e5;
+  --color-white: #000000;
+  --color-zinc-50: #000000;
+  --color-zinc-100: #0a0a0a;
+  --color-zinc-200: #1a1a1a;
+  --color-zinc-300: #2a2a2a;
+  --color-zinc-400: #4a4a4a;
+  --color-zinc-500: #6b6b6b;
+  --color-zinc-600: #858585;
+  --color-zinc-700: #b2b2b2;
+  --color-zinc-800: #c8c8c8;
+  --color-zinc-900: #d7d7d7;
+  --color-zinc-950: #ededed;
+
+  /* 强调色：砖红。只用在「活的」东西上：学科、点亮的关系、流动 */
+  --color-brick: #a8432a;
+}
+
 :root {
-  /* 深色背景，除了首页外使用 #262626 */
-  --background: #000000;
-  --foreground: #e7e7e7;
+  --background: #e5e5e5;
+  --foreground: #0a0a0a;
 }
 
 @theme inline {
@@ -50,4 +73,35 @@ body {
 .skills-language-shell[data-discipline="research-sustainability"] .skills-domain:not(:has(article[data-disciplines~="research-sustainability"])),
 .skills-language-shell[data-discipline="life-practical"] .skills-domain:not(:has(article[data-disciplines~="life-practical"])) {
   display: none;
+}
+
+/* 作品页根茎：标签按距播种点的远近依次浮现 */
+@keyframes rhizome-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.rhizome-fade-in {
+  animation: rhizome-fade-in 600ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rhizome-fade-in { animation: none; }
+}
+
+/*
+ * 纸面质感：细颗粒 + 隐约的竖向纹，盖在整页最上层（不挡点击）。
+ * 用 multiply 叠加，所以图片上也会带一点印刷品般的颗粒。
+ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.32;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.9' intercept='0.3'/%3E%3CfeFuncG type='linear' slope='0.9' intercept='0.3'/%3E%3CfeFuncB type='linear' slope='0.9' intercept='0.3'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.004' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.8' intercept='0.35'/%3E%3CfeFuncG type='linear' slope='0.8' intercept='0.35'/%3E%3CfeFuncB type='linear' slope='0.8' intercept='0.35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
 }

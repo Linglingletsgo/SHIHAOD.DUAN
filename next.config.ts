@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Dev only: let the dev server serve client JS / HMR when opened by IP (loopback or LAN preview).
   allowedDevOrigins: ['127.0.0.1', '192.168.1.17'],
+  // 首页作品大图用 90，模糊背景用 50，其余默认 75
+  images: {
+    qualities: [50, 75, 90],
+    // 封面地址带 ?v=修改时间：替换同名文件后地址会变，图片压缩缓存不会再给旧图
+    localPatterns: [{ pathname: '/**' }],
+  },
   async headers() {
     return [
       {

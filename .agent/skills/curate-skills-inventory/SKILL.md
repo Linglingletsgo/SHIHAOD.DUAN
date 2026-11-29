@@ -74,6 +74,7 @@ Make the smallest coherent update:
 5. Add at most one evidence record for each skill, following the evidence rules above.
 6. Update TypeScript unions only when introducing a genuinely new supported record type.
 7. Add tests only for durable data constraints or important factual boundaries, not merely to lock generated prose word-for-word.
+8. Set `updatedAt` in `src/data/skills/meta.json` to today's date (`YYYY-MM-DD`); the Skills page shows it as the last-updated date.
 
 Preserve unrelated records and existing user edits. Do not redesign the Skills page or change its public information architecture unless requested.
 

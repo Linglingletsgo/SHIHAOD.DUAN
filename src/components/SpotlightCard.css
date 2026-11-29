@@ -1,8 +1,8 @@
 .card-spotlight {
   position: relative;
   border-radius: 1.5rem;
-  border: 1px solid #222;
-  background-color: #111;
+  border: 1px solid var(--color-zinc-800);
+  background-color: var(--color-zinc-950);
   padding: 2rem;
   overflow: hidden;
   --mouse-x: 50%;
@@ -33,7 +33,7 @@
   aspect-ratio: 1;
   width: 100%;
   padding: 0;
-  border: 1px solid #333;
+  border: 1px solid var(--color-zinc-700);
   background-color: transparent;
 }
 

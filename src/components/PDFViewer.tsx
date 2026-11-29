@@ -59,7 +59,7 @@ const PDFViewer = ({
           >
             <div className="flex justify-center">
               <object
-                data={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&pagemode=none&bgcolor=000000`}
+                data={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&pagemode=none&bgcolor=e5e5e5`}
                 type="application/pdf"
                 className="w-full h-[800px]"
                 style={{
@@ -69,7 +69,7 @@ const PDFViewer = ({
                   msUserSelect: 'none',
                   border: 'none',
                   outline: 'none',
-                  backgroundColor: '#000000',
+                  backgroundColor: 'var(--color-black)',
                   margin: 0,
                   padding: 0
                 }}
