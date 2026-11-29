@@ -207,7 +207,7 @@ export default function HomeView({ covers, openingImages }: { covers: WorkCovers
         >
           <div className="mx-auto w-full max-w-6xl">
             <h1 className="mb-6 font-mono text-4xl font-bold tracking-tight text-white md:text-6xl">SHIHAO DOMINIC DUAN</h1>
-            <p className="mb-2 text-lg leading-relaxed text-zinc-300">Fashion Designer & Music Producer & Interdiscipline Artist</p>
+            <p className="mb-2 text-lg leading-relaxed text-zinc-300">Arts · Product · Design · Technology</p>
             <p className="text-zinc-400">LCF MA Fashion Futures 2025 & ZSTU BEng</p>
             {introCopy.length > 0 && (
               <div className="mt-6 max-w-2xl space-y-3 leading-7 text-zinc-300">

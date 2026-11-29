@@ -4,7 +4,7 @@ import ContactLinks from '@/components/ContactLinks';
 
 export const metadata: Metadata = {
   title: 'About | Shihao D. Duan',
-  description: 'Fashion designer, music producer and interdisciplinary artist. LCF MA Fashion Futures 2025 & ZSTU BEng.',
+  description: 'Arts · Product · Design · Technology. LCF MA Fashion Futures 2025 & ZSTU BEng.',
   alternates: { canonical: '/about' },
 };
 
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
         <div className="lg:pt-8">
           <h1 className="font-mono text-4xl font-bold tracking-tight md:text-6xl">SHIHAO DOMINIC DUAN</h1>
-          <p className="mt-6 text-lg leading-relaxed text-zinc-300">Fashion Designer & Music Producer & Interdiscipline Artist</p>
+          <p className="mt-6 text-lg leading-relaxed text-zinc-300">Arts · Product · Design · Technology</p>
           <p className="mt-2 text-zinc-400">LCF MA Fashion Futures 2025 & ZSTU BEng</p>
 
           <section className="mt-16" aria-labelledby="contact-heading">
