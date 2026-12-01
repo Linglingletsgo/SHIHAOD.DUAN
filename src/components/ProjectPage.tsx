@@ -1,4 +1,5 @@
 import DocPages, { type DocSource } from './DocPages';
+import { RhizomeScope, Sprouted } from './rhizome/Sprouted';
 import FilmPlayer from './FilmPlayer';
 import { WorkFooter, WorkHeader, WorkMain, WorkSection, workById } from './work/WorkLayout';
 
@@ -20,8 +21,15 @@ export default function ProjectPage({
   doc?: DocSource;
 }) {
   return (
+    <RhizomeScope href={workById(id)?.work.href ?? '/works'}>
     <WorkMain width="max-w-6xl">
-      <WorkHeader id={id}>{description && <p>{description}</p>}</WorkHeader>
+      <WorkHeader id={id}>
+        {description && (
+          <p id="description" data-passage>
+            <Sprouted text={description} />
+          </p>
+        )}
+      </WorkHeader>
 
       {videoUrl && videoPoster && <FilmPlayer src={videoUrl} poster={videoPoster} title="Film" meta={videoMeta} />}
 
@@ -33,5 +41,6 @@ export default function ProjectPage({
 
       <WorkFooter id={id} />
     </WorkMain>
+    </RhizomeScope>
   );
 }

@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { disciplineIdsBySkillId, disciplines, domains, experienceById, knowledgeById, skillEvidenceBySkillId, skills, skillsUpdatedAt, toolById } from '@/data/skills';
 import type { BilingualText, Experience, SkillEvidence, SkillTool } from '@/data/skills/types';
+import { SproutMark } from '@/components/rhizome/RhizomeLayer';
+import { SproutedLocalized } from '@/components/rhizome/Sprouted';
+import { toolTerm } from '@/data/rhizome';
 import DisciplineFilter, { DisciplineTags } from './DisciplineFilter';
 
 function LocalizedText({ text }: { text: BilingualText }) {
@@ -37,7 +40,9 @@ function UpdatedAt({ date }: { date: string }) {
 }
 
 function ToolName({ tool }: { tool: SkillTool }) {
-  return tool.label ? <LocalizedText text={tool.label} /> : tool.name;
+  const name = tool.label ? <LocalizedText text={tool.label} /> : tool.name;
+  const term = toolTerm(tool.id);
+  return term ? <SproutMark term={term}>{name}</SproutMark> : name;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -116,7 +121,7 @@ export default function SkillsContent() {
                   const skillEvidence = skillEvidenceBySkillId.get(skill.id);
                   const evidenceExperience = skillEvidence?.experienceId ? experienceById.get(skillEvidence.experienceId) : undefined;
                   return (
-                    <article key={skill.id} data-disciplines={skillDisciplineIds.join(' ')} className="grid gap-5 py-10 md:grid-cols-[minmax(12rem,1fr)_2fr] md:gap-10">
+                    <article key={skill.id} id={`skill-${skill.id}`} data-passage data-disciplines={skillDisciplineIds.join(' ')} className="grid gap-5 py-10 md:grid-cols-[minmax(12rem,1fr)_2fr] md:gap-10">
                       <div className="space-y-4">
                         <h3 className="font-mono text-lg font-medium leading-snug text-zinc-100">
                           <span className="mb-1 block text-[10px] font-normal tracking-widest text-zinc-500">{pad(domainIndex + 1)}.{pad(skillIndex + 1)}</span>
@@ -125,7 +130,7 @@ export default function SkillsContent() {
                         {skillDisciplineIds.length > 0 && <DisciplineTags ids={skillDisciplineIds} />}
                       </div>
                       <div>
-                        <p className="leading-7 text-zinc-300"><LocalizedText text={skill.definition} />{skillEvidence && <><span aria-hidden="true"> </span><EvidenceSentence evidence={skillEvidence} experience={evidenceExperience} /></>}</p>
+                        <p className="leading-7 text-zinc-300"><SproutedLocalized text={skill.definition} />{skillEvidence && <><span aria-hidden="true"> </span><EvidenceSentence evidence={skillEvidence} experience={evidenceExperience} /></>}</p>
                         {(skillKnowledge.length > 0 || skillTools.length > 0) && (
                           <dl className="mt-6 space-y-2 border-t border-zinc-800 pt-4 text-sm">
                             {skillKnowledge.length > 0 && <Readout name={{ zh: '知识范围', en: 'Knowledge Areas' }}><span className="text-zinc-400">{dotted(skillKnowledge.map((item) => <LocalizedText key={item.id} text={item.name} />))}</span></Readout>}

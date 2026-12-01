@@ -105,3 +105,51 @@ body::after {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.9' intercept='0.3'/%3E%3CfeFuncG type='linear' slope='0.9' intercept='0.3'/%3E%3CfeFuncB type='linear' slope='0.9' intercept='0.3'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.004' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.8' intercept='0.35'/%3E%3CfeFuncG type='linear' slope='0.8' intercept='0.35'/%3E%3CfeFuncB type='linear' slope='0.8' intercept='0.35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
 }
+
+/* ───── 文中发芽（src/components/rhizome）───── */
+[data-passage] {
+  scroll-margin-top: 6rem;
+}
+@keyframes rhizome-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.rhizome-root {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: rhizome-draw 480ms cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
+}
+@keyframes rhizome-node-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.rhizome-node {
+  opacity: 0;
+  animation: rhizome-node-in 200ms ease-out 300ms forwards;
+}
+@keyframes sprout-target {
+  0%, 20% { background-color: color-mix(in srgb, var(--color-brick) 14%, transparent); }
+  100% { background-color: transparent; }
+}
+.sprout-target {
+  animation: sprout-target 2.8s ease-out;
+}
+.sprout-hit {
+  color: var(--color-brick);
+}
+.rhizome-arrive {
+  animation-duration: 900ms;
+}
+@keyframes rhizome-tip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.rhizome-tip {
+  animation: rhizome-tip-in 300ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rhizome-tip { animation: none; }
+  .rhizome-root { animation: none; stroke-dashoffset: 0; }
+  .rhizome-node { animation: none; opacity: 1; }
+  .sprout-target { animation: none; outline: 1px solid var(--color-brick); outline-offset: 4px; }
+}

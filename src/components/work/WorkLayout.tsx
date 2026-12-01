@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Sprouted } from '@/components/rhizome/Sprouted';
+import { passageText } from '@/data/rhizome';
 import { disciplineShortName, works, type Work } from '@/data/works';
 
 /*
@@ -59,7 +61,14 @@ export function WorkHeader({
         eyebrow && <p className={`mb-5 text-zinc-500 ${label}`}>{eyebrow}</p>
       )}
       <h1 className={`font-mono font-bold tracking-tight ${titleClassName}`}>{title ?? found?.work.title}</h1>
-      {sub && <p className="mt-4 text-lg text-zinc-400">{sub}</p>}
+      {sub &&
+        (found && typeof sub === 'string' && passageText(`summary-${found.work.id}`) ? (
+          <p id="summary" data-passage className="mt-4 text-lg text-zinc-400">
+            <Sprouted text={sub} />
+          </p>
+        ) : (
+          <p className="mt-4 text-lg text-zinc-400">{sub}</p>
+        ))}
       {children && <div className="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-zinc-300">{children}</div>}
     </header>
   );

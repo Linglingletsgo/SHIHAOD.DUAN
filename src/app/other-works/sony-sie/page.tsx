@@ -1,22 +1,21 @@
 import type { Metadata } from 'next';
 import FilmPlayer from '@/components/FilmPlayer';
+import { RhizomeScope, Sprouted } from '@/components/rhizome/Sprouted';
 import { WorkFooter, WorkHeader, WorkMain, WorkSection } from '@/components/work/WorkLayout';
+import { sonyIntroduction as introduction } from '@/data/workTexts';
 
 export const metadata: Metadata = { title: 'LCF CC SonySIE Project | Shihao D. Duan' };
 
 const youtubeUrl = 'https://youtu.be/mkeYKIexlx8';
-const introduction = [
-  'In an era of growing Binary Polarization, individual consciousness is torn between absolute Order and Chaos.',
-  'This creates an Existential Void, where individuals often seek a fleeting sensory escape through substances like tobacco and alcohol. This project aims to play a role like a cigarette.',
-  'We are not looking for harmony or relaxation, but rather confronting this kind of reality in an absurdist way.',
-];
-
 export default function SonySIEPage() {
   return (
+    <RhizomeScope href="/other-works/sony-sie">
     <WorkMain>
       <WorkHeader id="sony-sie">
-        {introduction.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        {introduction.map((paragraph, i) => (
+          <p key={paragraph} id={`intro-${i}`} data-passage>
+            <Sprouted text={paragraph} />
+          </p>
         ))}
       </WorkHeader>
 
@@ -30,5 +29,6 @@ export default function SonySIEPage() {
 
       <WorkFooter id="sony-sie" />
     </WorkMain>
+    </RhizomeScope>
   );
 }

@@ -1,20 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import FilmPlayer from '@/components/FilmPlayer';
+import { RhizomeScope, Sprouted } from '@/components/rhizome/Sprouted';
 import { Credits, WorkFooter, WorkHeader, WorkMain, WorkSection } from '@/components/work/WorkLayout';
+import { glitchSynopsis as introduction } from '@/data/workTexts';
 
 export const metadata: Metadata = { title: 'GLITCH IN THE HIVE | Shihao D. Duan' };
 
 const youtubeUrl = 'https://youtu.be/5CudZJwybjg';
-
-const introduction = [
-  'Imagine a world… beyond the body. Where flesh is no longer a boundary, and identity is no longer your own..',
-  'We come from a time after the human form reached its peak and then… chose to abandon itself…',
-  'A world where consciousness flows freely, but freedom comes at a cost..',
-  'Where privacy is a myth, death is a decision, and to be human… is a question no one can answer anymore.',
-  'A story of showing… and hiding. Of emotion… and rebellion. Of what remains… when the body disappears.',
-  '“And what emerges… when it returns.”',
-];
 
 const credits = [
   ['DIRECTED BY', 'Shihao Duan'],
@@ -44,6 +37,7 @@ const footageImages = [
 
 export default function GlitchInTheHivePage() {
   return (
+    <RhizomeScope href="/other-works/glitch-in-the-hive">
     <WorkMain>
       <WorkHeader id="glitch-in-the-hive" />
 
@@ -58,8 +52,10 @@ export default function GlitchInTheHivePage() {
 
       <WorkSection label="Synopsis">
         <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-zinc-300">
-          {introduction.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+          {introduction.map((paragraph, i) => (
+            <p key={paragraph} id={`synopsis-${i}`} data-passage>
+              <Sprouted text={paragraph} />
+            </p>
           ))}
         </div>
       </WorkSection>
@@ -83,5 +79,6 @@ export default function GlitchInTheHivePage() {
 
       <WorkFooter id="glitch-in-the-hive" />
     </WorkMain>
+    </RhizomeScope>
   );
 }
