@@ -1,0 +1,158 @@
+# 交接文档
+
+> 这是本项目唯一的交接文档。更新时直接改这份，不要另建新的交接文件。
+> 最后更新：2026-11-29
+
+## 1. 先读这里
+
+- 项目：个人作品集网站 www.dominicduan.com，Next.js 16（App Router、Turbopack）+ React 19 + Tailwind v4。
+- 主机：Linux `linux-dev`，用户 `agentdev`，目录 `/home/agentdev/projects/my-nextjs-app`。不要给 `agentdev` 开 sudo。
+- 远端：`git@github.com:Linglingletsgo/SHIHAOD.DUAN.git`。站点通过 Vercel 部署（`vercel.json`），推送 `main` 即触发部署。
+- 用户用中文沟通，回复也用中文。
+
+### 分支
+
+| 分支 | 说明 |
+|---|---|
+| `main` | 当前线上版本：2026-11 的整体改版 + 媒体优化 + 入口预加载 + 新简介 |
+| `archive/main-before-redesign` | 改版合并前的旧 `main`（`e216c8e`），只做存档 |
+| `codex/plateau-archive-design-system` | 改版开发分支，已全部合并进 `main`，可以删除 |
+
+### 提交规则
+
+- 只有用户明确要求时才提交 / 推送。推送 `main` 会触发线上部署。
+- 本仓库设置了 `git config --local core.hooksPath .git/hooks`，用来跳过全局的 20KB 单文件大小 pre-commit hook（用户要求在本项目忽略它）。不要为了这个 hook 拆文件。
+- 不要提交：macOS 的 `._*` 附属文件、Samba 留下的 `.smbdelete*` 占位文件（已在 `.gitignore`）、`.migration/`（611MB 的 Mac git 恢复快照，保留但忽略）。
+
+## 2. 运行与预览
+
+- Node 24（在 `agentdev` 用户目录），依赖用 `npm ci` 安装。
+- 开发服务器跑在 tmux 会话 `my-nextjs-app-dev` 里（会话里是 shell，手动敲的命令）：
+  ```
+  npm run dev -- --hostname 0.0.0.0 --port 3001
+  ```
+  局域网预览：http://192.168.1.17:3001 。3000 端口被另一个项目（musicstemsplitter）占用。
+- 重启：`tmux send-keys -t my-nextjs-app-dev C-c`，等两秒，再 `tmux send-keys -t my-nextjs-app-dev "npm run dev -- --hostname 0.0.0.0 --port 3001" Enter`。
+- **改了 `src/app/globals.css` 或 `next.config.ts` 必须重启**，否则开发服务器继续提供旧的 CSS / 配置。
+- `next.config.ts` 的 `allowedDevOrigins` 里有局域网 IP；IP 变了要更新，否则用 IP 打开时页面不会水合（curl 仍然返回 200，看不出来）。
+- 验证页面要用真浏览器：本机有 snap 版 Chromium，可以用 `--headless=new --remote-debugging-port` 配合 CDP 脚本截图、悬停、看控制台和网络请求。snap Chromium 不能写 `/tmp`，截图放 `~/snap/chromium/common/` 下。
+
+### 校验命令
+
+```
+npx tsc --noEmit -p .      # 类型检查
+npm run -s lint            # 目前 0 错误、6 个历史警告（音乐页等，不是这次改版引入的）
+npm run -s test:skills     # 技能数据 22 项测试
+npm run -s build           # 生产构建
+```
+
+## 3. 站点结构
+
+| 路径 | 文件 | 说明 |
+|---|---|---|
+| `/` | `src/app/page.tsx` + `Landing.tsx` | 入口页（LiquidEther 背景 + 打字名字）。点击后显示进度条，预加载首页资源再进入 `/home`（最多等 8 秒，至少显示 0.6 秒） |
+| `/home` | `src/app/home/page.tsx` + `HomeView.tsx` | 开场图 + 简介；往下纯上下滚动，每屏一个 3 级作品；右侧是贯穿全高的 3D 根茎网进度条（`NetworkProgress.tsx`，React Three Fiber） |
+| `/works` | `src/app/works/page.tsx` + `WorksRhizome.tsx` | 全屏生成式根茎图：作品 ↔ 学科的关系随机生长。可拖动节点重长根须、光标是养分、悬停显示封面（砖红「分析框」） |
+| `/skills` | `src/app/skills/*` | 双语技能索引，顶部显示最后更新日期 |
+| `/about` | `src/app/about/page.tsx` | 调色人像（分析框）+ 简介 + 联系方式列表 |
+| 其他 | `src/app/projects/*`、`other-works/*`、`music/*`、`research/*`、`misc/*` | 各作品详情页，沿用旧版式（颜色随全局主题变成浅色） |
+
+导航：`src/components/Navigation.tsx`，sticky；在 `/home`、`/works` 上没有底色，只有链接。
+
+## 4. 设计系统（当前）
+
+### 颜色
+
+- 浅灰纸面 + 黑字。实现方式是在 `src/app/globals.css` 的 `@theme` 里**把 black/white 和 zinc 灰阶整体反转**：`--color-black: #e5e5e5`（背景），`--color-white: #000`，`zinc-50…950` 从黑到浅。所以代码里 `bg-black` 是浅灰底、`text-zinc-100` 是近黑字，旧页面的类名不用改。
+- 强调色只有一个：砖红 `--color-brick: #a8432a`（类名 `text-brick`、`border-brick`、`bg-brick`）。只用在「活的」东西上：学科标签、点亮的关系、流动的光点、分析框、进度条。
+- 纸面质感：`body::after` 全屏叠一层 SVG 噪声（细颗粒 + 竖向纹理），`mix-blend-mode: multiply`，不挡点击。
+
+### 字体
+
+- 正文 Arial；等宽 Geist Mono（`font-mono`）用于名字大标题、作品标题、标签、读数。
+- 名字 / 页面大标题：`font-mono text-4xl font-bold tracking-tight md:text-6xl`。
+- 小标签 / 读数：`font-mono text-[10px]~xs uppercase tracking-widest`（或 `tracking-[0.18em]`）。
+
+### 「分析框」
+
+作品页悬停预览和 About 人像共用的视觉语言：细砖红外框 + 四角加粗角标 + 四边中点刻度 + 框上下的等宽读数（编号 / id / 学科 / 比例 / 坐标）。作品页的出现时还有一条扫描线。
+
+- 作品页预览样式开关：`WorksRhizome.tsx` 里的 `PREVIEW_STYLE`，`'frame'`（分析框，当前）或 `'feather'`（羽化遮罩，旧方案，代码保留）。
+
+### 动效原则
+
+- 不做进场动画和花哨悬停（About 页的倾斜卡片、联系方式滑动等都已删除）。
+- 保留的动效都和内容有关：根茎生长、光点流动、首页作品的缩放和模糊背景、3D 进度条、入口进度条。
+- 都尊重 `prefers-reduced-motion`。
+
+## 5. 内容怎么改
+
+### 作品数据：`src/data/works.ts`
+
+每个作品：`id`、`title`、`summary`、`href`（`external: true` 表示站外链接）、`disciplines`（学科，决定根茎连线）、`importance`。
+
+- `importance` 1–3：决定作品页标签 / 节点 / 预览的大小；**3 级作品出现在首页**，顺序 = 数组顺序。当前首页顺序：GLITCH IN THE HIVE → LCF CC SonySIE Project → Obfuscation Identity Archive → Laura Korinth Archive → 幻 → 墙 → 根。
+- `preview`（可选，作品页预览的截取）：`shape: 'oval' | 'wide'`（只在羽化遮罩样式下有效）、`zoom ≥ 1`、`x` / `y`（0–1，放大中心）。
+- 学科短名在同文件的 `disciplineShortName`；完整名在 `src/data/skills/disciplines.json`。
+
+### 作品封面：`public/images/covers/`
+
+规则写在 `src/data/workCovers.ts`（服务器端扫描文件夹，放文件刷新就生效）：
+
+- 文件名 = 作品 id，例如 `huan.mp4`、`qiang.webp`。
+- 支持 mp4 / webm / gif / webp / avif / png / jpg。同一作品多个格式时：**视频 > GIF > 静态图**。
+- 视频旁放一张同名静态图作为占位图（poster），首页模糊背景也用它。
+- 多段视频：`id_1.mp4`、`id_2.mp4`… 按编号依次播放并循环；占位图仍叫 `id.webp`。
+- 地址自动带 `?v=修改时间`，替换同名文件后不会拿到缓存旧图。
+- 首页的视频封面只在接近视口时才加载（`src/components/CoverMedia.tsx`）。
+
+视频封面的处理惯例（用户把 `.mov` / HEVC 原片放进封面文件夹后，由 agent 转换）：
+
+- 转 H.264 mp4、去音轨、30fps 左右、宽 1600px 左右（不放大）、`-movflags +faststart`，CRF 22–28 对比后取肉眼无损的最小档。
+- 录屏要裁掉菜单栏 / 浏览器栏 / Dock；用户要求过「不要裁，上下加黑边」时用 `pad`（注意全范围色彩的源要先 `format=gbrp` 再画黑块，否则黑色会变成深灰）。
+- 循环：连续运镜用正放 + 倒放（ping-pong）；有固定运动方向的（鸟群、流体）用结尾交叉淡化到开头；本身是剪辑的直接循环。
+- 占位图用视频第一帧（WebP）。
+- 原片移到 `~/cover-sources/`，不要留在 `public/`（会被部署、也能被下载）。
+
+### 首页开场图：`public/images/opening/`
+
+文件夹里的图随机顺序轮播（`src/data/openingImages.ts` + `HomeView.tsx` 的 `OpeningCarousel`）；只有一张时不轮播。当前只有 `themachine - 00000008.webp`。之前挑过的 6 张候选在 `~/cover-sources/opening-candidates/`。
+
+### 首页简介
+
+`HomeView.tsx` 顶部的 `introCopy`（字符串数组，每项一段）目前是空的，等用户提供文案。简介行是「Arts · Product · Design · Technology」（首页、About、两处 metadata 描述共四处）。
+
+### About 人像
+
+`public/images/about/portrait-mono-brick.webp`：原图 `~/cover-sources/about/photo.JPG`，用 `~/cover-sources/about/grade.py`（纯 PIL）调色，方案 B「单色 + 暖色染砖红」；A（纯单色）、C（黑-砖红-纸灰三色）的成品也在那个文件夹。换图时用新文件名（next/image 的压缩缓存按文件名记）。
+
+### 技能页更新日期
+
+`src/data/skills/meta.json` 的 `updatedAt`（YYYY-MM-DD）。改技能数据时一起更新；`.agent/skills/curate-skills-inventory/` 的流程里已经写了这一步。
+
+## 6. 性能
+
+- 所有图片原图已转 WebP 并限制尺寸（GLITCH 剧照 2560px、音乐封面 ≤2000px、开场图 3840px）。`next.config.ts` 里 `images.formats` 优先 AVIF。
+- 项目页视频（`public/videos/huan.mp4`、`WaveSync.mp4`）是重新压缩的网页版（约 15MB，带声音），配 WebP 占位图。
+- `images.qualities: [50, 75, 90]`、`images.localPatterns: [{ pathname: '/**' }]`（允许封面地址带 `?v=`）。
+- 入口页预加载首页资源（见第 3 节）。直接打开 `/home` 不经过预加载。
+- 音频（约 94MB MP3）和 PDF（约 13MB）是点开才加载，没有动。
+
+## 7. 素材存档（仓库外）
+
+`~/cover-sources/`：
+
+- `originals/`：被替换 / 删除的原文件，按原 `public/` 路径存放（4K PNG 剧照、PNG 音乐封面、原 .mov / 大 .mp4 等）。
+- 封面视频原片（`.mov`、HEVC 等）、`about/`（人像原图、调色脚本和 A/B/C 成品）、`opening-candidates/`。
+
+## 8. 已知问题与待办
+
+- [ ] 首页简介文案 `introCopy` 待用户提供。
+- [ ] RightClick 没有封面。
+- [ ] SonySIE 的视频源只有 1280px，比其他封面软。
+- [ ] Obfuscation Identity Archive 的录屏里有鼠标指针。
+- [ ] GLITCH 第 1 段封面视频带烧录字幕。
+- [ ] `public/images/covers/.smbdelete…`（32MB）是 Samba 删除占用文件时留下的占位，已被 git 忽略；共享盘释放后手动删除。
+- [ ] `codex/plateau-archive-design-system` 分支已合并，可以删除。
+- [ ] 作品详情页（幻墙灵根、Glitch、Sony、WaveSync、音乐、论文）还是旧版式，只有颜色跟着变了；如果要统一风格，这是下一块。
+- 旧的 `docs/design-system.md`（记录改版前的纯黑设计）已删除，当前设计系统见第 4 节。

@@ -106,9 +106,8 @@ temp/
 /.agent/memory.md
 /docs/superpowers/
 
-# Large files (over 50MB) - old files
-public/videos/huan.mp4
-public/videos/WaveSync.mp4
+# 原来这里忽略了 public/videos/huan.mp4 和 WaveSync.mp4（旧的 50MB+ 版本）。
+# 现在它们是重新压缩的网页版（约 15MB），页面直接引用，必须提交；原片在 ~/cover-sources/originals/。
 
 # Local migration snapshots
 /.migration/
