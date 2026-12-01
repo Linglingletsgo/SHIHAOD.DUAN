@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import type { DisciplineId } from '@/data/skills/types';
 import CoverMedia from '@/components/CoverMedia';
 import { disciplineShortName, works } from '@/data/works';
@@ -527,7 +527,8 @@ export default function WorksRhizome({ covers }: { covers: WorkCovers }) {
     const { x: px, y: py } = sim.current.pointer;
     const w = card.offsetWidth;
     const h = card.offsetHeight;
-    const x = px + 20 + w > size.width ? px - 20 - w : px + 20;
+    // 手机上封面可能和屏幕一样宽：左右都放不下时贴边，不超出画面
+    const x = Math.min(Math.max(12, px + 20 + w > size.width ? px - 20 - w : px + 20), Math.max(12, size.width - w - 12));
     const y = py + 20 + h > size.height ? Math.max(MENU_HEIGHT, py - 20 - h) : py + 20;
     card.style.transform = `translate(${x}px, ${y}px)`;
     // 分析框的读数：封面比例 + 当前坐标（静态图经过压缩，像素尺寸不是原图的，所以显示比例）（直接写 DOM，跟着光标每帧更新也不触发重渲染）
@@ -544,7 +545,10 @@ export default function WorksRhizome({ covers }: { covers: WorkCovers }) {
 
   // 点击空白处：取消高亮
   const handleBackgroundClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget || event.target === canvasRef.current) setActive(null);
+    if (event.target === event.currentTarget || event.target === canvasRef.current) {
+      setActive(null);
+      setPreview(null);
+    }
   };
 
   // 拖动节点：移动超过 5px 才算拖动，松手后相连的根须重新长出
@@ -597,6 +601,12 @@ export default function WorksRhizome({ covers }: { covers: WorkCovers }) {
       event.stopPropagation();
     },
   });
+
+  // 换了封面（触屏点击时卡片刚挂载）后按当前位置重新摆放；图片加载完 onLoad 还会再摆一次
+  useLayoutEffect(() => {
+    if (preview?.visible) placePreview();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- placePreview 每次渲染都是新函数，只在封面切换时调用
+  }, [preview?.id, preview?.visible]);
 
   const labelDelay = (node: LabelNode) => (layout ? `${Math.round((distance(anchor(node), layout.origin) / RIPPLE) * 16.7)}ms` : '0ms');
   const previewWork = preview ? workById.get(preview.id) : undefined;
@@ -661,11 +671,14 @@ export default function WorksRhizome({ covers }: { covers: WorkCovers }) {
             },
             onFocus: () => setActive({ kind: 'work', id: node.id }),
             onBlur: () => setActive(null),
-            // 触屏：第一次点先点亮根须，第二次点才进入作品
+            // 触屏：第一次点先点亮根须、在点的位置显示封面（和鼠标悬停一样），第二次点才进入作品
             onClick: (event: MouseEvent) => {
               if (!isActive && window.matchMedia('(hover: none)').matches) {
                 event.preventDefault();
                 setActive({ kind: 'work', id: node.id });
+                const p = localPoint(event);
+                Object.assign(sim.current.pointer, { x: p.x, y: p.y, ex: p.x, ey: p.y });
+                setPreview(covers[work.id] ? node.id : null);
               }
             },
           };
@@ -697,7 +710,7 @@ export default function WorksRhizome({ covers }: { covers: WorkCovers }) {
                 sizes="570px"
                 className="block h-auto w-auto"
                 style={{
-                  maxWidth: previewSize[previewWork.importance].w,
+                  maxWidth: Math.min(previewSize[previewWork.importance].w, size.width - 40),
                   maxHeight: previewSize[previewWork.importance].h,
                   // 个性化截取：以 (x, y) 为中心放大，放大后超出的部分被裁掉
                   transform: `scale(${previewWork.preview?.zoom ?? 1})`,

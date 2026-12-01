@@ -99,13 +99,11 @@ function WorksWithRoot({ covers }: { covers: WorkCovers }) {
 
   return (
     <div ref={ref} className="relative">
-      {/* 右侧贯穿全屏高度的 3D 根茎进度条；点击进入作品页 */}
-      <motion.div style={{ opacity }} className="fixed bottom-4 right-0 top-20 z-10 w-16 sm:w-32 lg:right-4 lg:w-52">
-        <Link href="/works" aria-label="All works" className="group flex h-full flex-col">
-          <div className="min-h-0 flex-1">
-            <NetworkProgress works={featuredWorks} progress={progress} reduceMotion={reduceMotion} />
-          </div>
-          <p className="pt-1 text-center font-mono text-[10px] tracking-widest text-zinc-500 transition-colors group-hover:text-brick">
+      {/* 右侧贯穿全屏高度的 3D 根茎进度条，画布右边伸出屏幕一截（出画）；点击进入作品页 */}
+      <motion.div style={{ opacity }} className="fixed inset-y-0 -right-12 z-10 w-44 [mask-image:linear-gradient(to_right,transparent,black_22%)] sm:w-52 lg:-right-6 lg:w-80">
+        <Link href="/works" aria-label="All works" className="group absolute inset-0">
+          <NetworkProgress works={featuredWorks} progress={progress} reduceMotion={reduceMotion} />
+          <p className="absolute bottom-3 right-12 font-mono text-[10px] tracking-widest text-zinc-500 transition-colors group-hover:text-brick lg:right-10">
             {String(currentIndex + 1).padStart(2, '0')} / {String(featuredWorks.length).padStart(2, '0')}
           </p>
         </Link>

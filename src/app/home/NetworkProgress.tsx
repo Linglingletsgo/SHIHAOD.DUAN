@@ -9,13 +9,15 @@ import type { Work } from '@/data/works';
 
 /*
  * 首页进度条：贯穿全屏高度的 3D 根茎。
- * - 一条主根从上到下穿过所有作品；学科节点散在两侧（有纵深），同一学科连向多个作品
+ * - 一条主根从上到下穿过所有作品，两头各多出一段伸到画面外（根从画外穿进来、再穿出去，不留断头）；学科节点散在两侧（有纵深），同一学科连向多个作品
  * - 整张网先以淡淡的虚影出现；往下滚动，实体的根从上往下长，长到哪个作品就点亮哪个
  * - 根须是渐细的管道，沿途长出细根毛；节点是带起伏的有机「球根」
  * - 光点沿已长出的根流动，周围有浮尘
  */
 
+/** 作品段的高度（取景按这一段）；主根上下再各延长 EXTEND，伸出画面 */
 const HEIGHT = 6;
+const EXTEND = 3;
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -83,6 +85,7 @@ function rootHairs(rand: () => number, curve: THREE.Curve<THREE.Vector3>, count:
 type Piece = { geometry: THREE.BufferGeometry; ghost: THREE.BufferGeometry; count: number; start: number; work: number; hair: boolean };
 type Built = {
   stem: Piece;
+  stemU: (p: number) => number;
   workPos: THREE.Vector3[];
   workT: number[];
   disciplinePos: THREE.Vector3[];
@@ -101,16 +104,27 @@ function build(works: readonly Work[]): Built {
   const rand = mulberry32(0x900d);
   const n = works.length;
 
-  // 主根：从顶到底，x/z 轻微游走
+  // 主根：从画面上方外一直长到画面下方外，x/z 轻微游走
+  const top = HEIGHT / 2 + EXTEND;
+  const total = HEIGHT + EXTEND * 2;
   const stemPoints: THREE.Vector3[] = [];
-  for (let k = 0, x = 0, z = 0; k <= 36; k += 1) {
+  for (let k = 0, x = 0, z = 0; k <= 48; k += 1) {
     x = x * 0.75 + (rand() - 0.5) * 0.22;
     z = z * 0.75 + (rand() - 0.5) * 0.22;
-    stemPoints.push(new THREE.Vector3(x, HEIGHT / 2 - (k / 36) * HEIGHT, z));
+    stemPoints.push(new THREE.Vector3(x, top - (k / 48) * total, z));
   }
   const stemCurve = new THREE.CatmullRomCurve3(stemPoints);
+  // 进度 p（0 = 第一个作品前，1 = 最后一个作品后）↔ 主根弧长位置 u：按高度查表
+  const samples = Array.from({ length: 401 }, (_, i) => stemCurve.getPointAt(i / 400).y);
+  const uAtY = (y: number) => {
+    const i = samples.findIndex((sy) => sy <= y);
+    if (i <= 0) return i === 0 ? 0 : 1;
+    return (i - 1 + (samples[i - 1] - y) / (samples[i - 1] - samples[i])) / 400;
+  };
+  const stemU = (p: number) => uAtY(HEIGHT / 2 - p * HEIGHT);
+  const stemP = (u: number) => (HEIGHT / 2 - stemCurve.getPointAt(u).y) / HEIGHT;
   const workT = works.map((_, i) => (i + 0.5) / n);
-  const workPos = workT.map((t) => stemCurve.getPointAt(t));
+  const workPos = workT.map((t) => stemCurve.getPointAt(stemU(t)));
 
   // 学科：高度取它连接的作品的平均高度，散在两侧并带纵深
   const disciplines = [...new Set(works.flatMap((work) => work.disciplines))] as DisciplineId[];
@@ -123,7 +137,7 @@ function build(works: readonly Work[]): Built {
   });
 
   const pieces: Piece[] = [];
-  const flowCurves: Built['flowCurves'] = [{ curve: stemCurve, start: 0, work: -1 }];
+  const flowCurves: Built['flowCurves'] = [{ curve: stemCurve, start: -EXTEND / HEIGHT, work: -1 }];
   works.forEach((work, w) => {
     work.disciplines.forEach((id) => {
       const a = workPos[w];
@@ -136,10 +150,11 @@ function build(works: readonly Work[]): Built {
     });
   });
   // 主根上也长根毛
-  rootHairs(rand, stemCurve, 26, 0.32).forEach((hair) => pieces.push(piece(hair.geometry, hair.t, -1, true)));
+  rootHairs(rand, stemCurve, 34, 0.32).forEach((hair) => pieces.push(piece(hair.geometry, stemP(hair.t), -1, true)));
 
   return {
-    stem: piece(taperedTube(stemCurve, 360, 0.04, 0.012, 9), 0, -1, false),
+    stem: piece(taperedTube(stemCurve, 480, 0.045, 0.012, 9), 0, -1, false),
+    stemU,
     workPos,
     workT,
     disciplinePos,
@@ -171,17 +186,18 @@ function dotTexture() {
 }
 
 const FLOW_COUNT = 160;
-const DUST_COUNT = 260;
+const DUST_COUNT = 340;
 const drawPart = (p: Piece, f: number) => p.geometry.setDrawRange(0, Math.floor((p.count * Math.min(1, Math.max(0, f))) / 6) * 6);
 
-/** 相机距离按画布比例自适应，让整条根从上到下完整入画 */
+/** 相机距离按画布比例自适应：作品段占满画面高度，主根两头伸出画外 */
 function FitCamera() {
   const { camera, size } = useThree();
   useEffect(() => {
     const perspective = camera as THREE.PerspectiveCamera;
     const half = THREE.MathUtils.degToRad(perspective.fov / 2);
-    const byHeight = (HEIGHT + 0.5) / 2 / Math.tan(half);
-    const byWidth = 0.95 / (Math.tan(half) * (size.width / size.height));
+    const byHeight = (HEIGHT * 1.1) / 2 / Math.tan(half);
+    // 横向允许学科节点转到画布边缘外一点（画布左边缘有渐隐遮罩，右边本来就伸出屏幕）
+    const byWidth = 0.75 / (Math.tan(half) * (size.width / size.height));
     perspective.position.set(0, 0, Math.max(byHeight, byWidth));
     perspective.updateProjectionMatrix();
   }, [camera, size]);
@@ -221,7 +237,7 @@ function Model({ works, progress, reduceMotion }: { works: readonly Work[]; prog
     const state = Array.from({ length: FLOW_COUNT }, () => ({ curve: Math.floor(rand() * built.flowCurves.length), s: rand(), v: 0.003 + rand() * 0.006 }));
     const dust = new THREE.BufferGeometry();
     const dustPositions = new Float32Array(DUST_COUNT * 3);
-    for (let i = 0; i < DUST_COUNT; i += 1) dustPositions.set([(rand() - 0.5) * 2.2, (rand() - 0.5) * HEIGHT, (rand() - 0.5) * 2.2], i * 3);
+    for (let i = 0; i < DUST_COUNT; i += 1) dustPositions.set([(rand() - 0.5) * 2.2, (rand() - 0.5) * (HEIGHT + EXTEND * 2), (rand() - 0.5) * 2.2], i * 3);
     dust.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
     return {
       rand,
@@ -260,8 +276,9 @@ function Model({ works, progress, reduceMotion }: { works: readonly Work[]; prog
 
     if (group.current && !reduceMotion) group.current.rotation.y = t * 0.18;
 
-    // 实体的根从上往下长
-    drawPart(built.stem, p);
+    // 实体的根从上往下长（画面上方外的那段一开始就是长好的）
+    const stemGrown = built.stemU(p);
+    drawPart(built.stem, stemGrown);
     built.pieces.forEach((part) => drawPart(part, part.work === -1 ? (p - part.start) * 8 : (p - part.start) * n * 1.6));
 
     works.forEach((_, i) => {
@@ -285,7 +302,7 @@ function Model({ works, progress, reduceMotion }: { works: readonly Work[]; prog
     const colors = particles.flow.getAttribute('color') as THREE.BufferAttribute;
     particles.state.forEach((item, i) => {
       const flow = built.flowCurves[item.curve];
-      const limit = flow.work === -1 ? p : Math.min(1, (p - flow.start) * n * 1.6);
+      const limit = flow.work === -1 ? stemGrown : Math.min(1, (p - flow.start) * n * 1.6);
       if (!reduceMotion) item.s += item.v * (flow.work === current ? 1.6 : 1);
       if (item.s >= 1 || limit <= 0) {
         item.s = 0;
