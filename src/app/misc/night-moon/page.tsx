@@ -1,10 +1,10 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { useState } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { WorkMain } from '@/components/work/WorkLayout';
 
-// TODO: 用户可以在这里编辑夜月沉入我的海的内容
+export const metadata: Metadata = { title: '夜月沉入我的海 | Shihao D. Duan', robots: { index: false } };
+
+// 在这里编辑「夜月沉入我的海」的随笔；标题里的日期会单独显示成读数
 const nightMoonWritings = [
   {
     id: 1,
@@ -98,111 +98,35 @@ Floatin’ on a silver lining.我不再在乎我是什么。`
   }
 ];
 
-// 标题&文本框组件
-const TitleContentCard = ({ writing, isExpanded, onToggle, index }: {
-  writing: { id: number; title: string; content: string };
-  isExpanded: boolean;
-  onToggle: () => void;
-  index: number;
-}) => {
-  // 根据文本长度自适应字体大小
-  const getFontSize = (content: string) => {
-    const length = content.length;
-    if (length < 100) return 'text-lg';
-    if (length < 300) return 'text-base';
-    if (length < 600) return 'text-sm';
-    return 'text-xs';
-  };
-
-  // 错落布局 - 第一个左对齐，第二个右对齐，依次错落
-  const isLeft = index % 2 === 0;
-  const containerClass = isLeft ? 'flex justify-start' : 'flex justify-end';
-
-  return (
-    <motion.div
-      className={`${containerClass}`}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-    >
-      <motion.div
-        className="bg-zinc-800/30 rounded-lg p-6 mb-6 cursor-pointer max-w-md"
-        onClick={onToggle}
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.99 }}
-      >
-        {/* 标题 */}
-        <h3 className="text-xl font-semibold text-zinc-100 mb-4">{writing.title}</h3>
-        
-        {/* 内容 */}
-        <motion.div
-          initial={false}
-          animate={{ 
-            height: isExpanded ? 'auto' : 'auto',
-            opacity: isExpanded ? 1 : 0.7
-          }}
-          transition={{ duration: 0.3 }}
-          className="overflow-hidden"
-        >
-          <div className={`text-zinc-300 leading-relaxed whitespace-pre-line ${getFontSize(writing.content)}`}>
-            {writing.content}
-          </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  );
+const pad = (n: number) => String(n).padStart(2, '0');
+/** 「我的自由像是烟和水 2023.3.7」→ 标题 + 日期 */
+const splitTitle = (title: string) => {
+  const match = title.match(/^(.*?)\s*(\d{4}\.\d{1,2}\.\d{1,2})$/);
+  return match ? { name: match[1], date: match[2] } : { name: title, date: '' };
 };
 
 export default function NightMoonPage() {
-  const [expandedItems, setExpandedItems] = useState<number[]>([]);
-
-  const toggleExpanded = (id: number) => {
-    setExpandedItems(prev => 
-      prev.includes(id) 
-        ? prev.filter(item => item !== id)
-        : [...prev, id]
-    );
-  };
-
   return (
-    <div className="min-h-screen bg-black py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 返回按钮 */}
-        <motion.div
-          className="mb-8"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Link 
-            href="/misc"
-            className="text-zinc-400 hover:text-zinc-100 transition-colors flex items-center gap-2"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            返回杂
-          </Link>
-        </motion.div>
-
-        {/* 错落标题&文本框列表 */}
-        <motion.div
-          className="space-y-4"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          {nightMoonWritings.map((writing, index) => (
-            <TitleContentCard
-              key={writing.id}
-              writing={writing}
-              isExpanded={expandedItems.includes(writing.id)}
-              onToggle={() => toggleExpanded(writing.id)}
-              index={index}
-            />
-          ))}
-        </motion.div>
+    <WorkMain width="max-w-3xl">
+      <nav className="mb-10 font-mono text-[10px] uppercase tracking-[0.18em]">
+        <Link href="/misc" className="text-zinc-500 transition-colors hover:text-zinc-100">← 杂</Link>
+      </nav>
+      <h1 className="mb-16 font-mono text-4xl font-bold tracking-tight md:text-6xl">夜月沉入我的海</h1>
+      <div className="space-y-20">
+        {nightMoonWritings.map((writing, index) => {
+          const { name, date } = splitTitle(writing.title);
+          return (
+            <article key={writing.id} className="border-t border-zinc-800 pt-6">
+              <p className="mb-3 flex justify-between font-mono text-[10px] tracking-widest text-zinc-500">
+                <span>{pad(index + 1)} / {pad(nightMoonWritings.length)}</span>
+                <span>{name && date}</span>
+              </p>
+              <h2 className="mb-6 font-mono text-2xl font-bold tracking-tight">{name || date}</h2>
+              <div className="whitespace-pre-line leading-8 text-zinc-300">{writing.content.trim()}</div>
+            </article>
+          );
+        })}
       </div>
-    </div>
+    </WorkMain>
   );
 }

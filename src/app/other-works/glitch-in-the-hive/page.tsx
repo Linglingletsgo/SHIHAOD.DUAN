@@ -1,7 +1,9 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import FilmPlayer from '@/components/FilmPlayer';
+import { Credits, WorkFooter, WorkHeader, WorkMain, WorkSection } from '@/components/work/WorkLayout';
+
+export const metadata: Metadata = { title: 'GLITCH IN THE HIVE | Shihao D. Duan' };
 
 const youtubeUrl = 'https://youtu.be/5CudZJwybjg';
 
@@ -42,95 +44,44 @@ const footageImages = [
 
 export default function GlitchInTheHivePage() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="max-w-4xl mx-auto px-4 py-16">
-        <motion.div
-          className="text-left mb-12"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h1 className="text-4xl md:text-6xl font-bold font-mono mb-8">
-            GLITCH IN THE HIVE
-          </h1>
-        </motion.div>
+    <WorkMain>
+      <WorkHeader id="glitch-in-the-hive" />
 
-        <motion.div
-          className="mb-12 space-y-5"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
+      {/* 完整影片：站内播放（R2），YouTube 留一个小链接 */}
+      <FilmPlayer
+        src="/videos/glitch-in-the-hive.mp4"
+        poster="/videos/glitch-in-the-hive-poster.webp"
+        title="Full film"
+        meta="2:36 · 1080p"
+        youtubeUrl={youtubeUrl}
+      />
+
+      <WorkSection label="Synopsis">
+        <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-zinc-300">
           {introduction.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="text-zinc-300 text-lg leading-relaxed font-mono"
-            >
-              {paragraph}
-            </p>
+            <p key={paragraph}>{paragraph}</p>
           ))}
-        </motion.div>
+        </div>
+      </WorkSection>
 
-        <motion.div
-          className="mb-12 border-t border-zinc-800 pt-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          <h2 className="mb-6 text-xl font-bold font-mono text-zinc-100">
-            FOOTAGE
-          </h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {footageImages.map((imageName, index) => (
-              <div
-                key={imageName}
-                className="relative aspect-video overflow-hidden border border-zinc-800 bg-zinc-900"
-              >
-                <Image
-                  src={`/images/footage_GIH/${imageName}`}
-                  alt={`GLITCH IN THE HIVE footage ${index + 1}`}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition duration-500 hover:scale-105"
-                />
+      <WorkSection label="Footage">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {footageImages.map((imageName, index) => (
+            <figure key={imageName}>
+              <div className="relative aspect-video overflow-hidden border border-zinc-800 bg-zinc-900">
+                <Image src={`/images/footage_GIH/${imageName}`} alt={`GLITCH IN THE HIVE footage ${index + 1}`} fill sizes="(min-width: 1024px) 496px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
               </div>
-            ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="mb-12 space-y-3 border-t border-zinc-800 pt-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          {credits.map(([role, name]) => (
-            <div
-              key={role}
-              className="grid grid-cols-1 gap-1 font-mono sm:grid-cols-[220px_1fr] sm:gap-8"
-            >
-              <span className="text-sm tracking-wide text-zinc-500">{role}</span>
-              <span className="text-zinc-200">{name}</span>
-            </div>
+              <figcaption className="mt-1.5 text-right font-mono text-[10px] tracking-widest text-zinc-500">{String(index + 1).padStart(2, '0')} / {String(footageImages.length).padStart(2, '0')}</figcaption>
+            </figure>
           ))}
-        </motion.div>
+        </div>
+      </WorkSection>
 
-        <motion.div
-          className="text-center mt-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          <a
-            href={youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-6 py-2 border border-zinc-800 bg-zinc-900/50 rounded-full hover:bg-zinc-800 transition-all text-zinc-400 hover:text-white text-sm hover:scale-105"
-          >
-            在 YouTube 上观看 →
-          </a>
-        </motion.div>
-      </div>
-    </div>
+      <WorkSection label="Credits">
+        <Credits items={credits} />
+      </WorkSection>
+
+      <WorkFooter id="glitch-in-the-hive" />
+    </WorkMain>
   );
 }

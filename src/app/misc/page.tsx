@@ -1,10 +1,14 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { useState } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { WorkMain } from '@/components/work/WorkLayout';
 
-// TODO: 用户可以在这里编辑文本内容
+export const metadata: Metadata = { title: '杂 | Shihao D. Duan', robots: { index: false } };
+
+/*
+ * 杂：零散的句子和诗，左右错落排列；最后一条链接到「夜月沉入我的海」。
+ * 站内没有入口（用户决定不加），只能直接打开 /misc。
+ */
+// 在这里编辑文本内容；最后一条会变成指向 /misc/night-moon 的链接
 const writings = [
   {
     id: 1,
@@ -74,117 +78,31 @@ const writings = [
 
 ];
 
-// 文本框组件
-const WritingCard = ({ writing, isExpanded, onToggle, index, isLast }: {
-  writing: { id: number; content: string };
-  isExpanded: boolean;
-  onToggle: () => void;
-  index: number;
-  isLast: boolean;
-}) => {
-  // 根据文本长度自适应字体大小
-  const getFontSize = (content: string) => {
-    const length = content.length;
-    if (length < 100) return 'text-lg';
-    if (length < 300) return 'text-base';
-    if (length < 600) return 'text-sm';
-    return 'text-xs';
-  };
-
-  // 错落布局 - 第一个左对齐，第二个右对齐，依次错落
-  const isLeft = index % 2 === 0;
-  const containerClass = isLeft ? 'flex justify-start' : 'flex justify-end';
-
-  // 如果是最后一个文本框，渲染为超链接，居中显示
-  if (isLast) {
-    return (
-      <motion.div
-        className="flex justify-center"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: index * 0.1 }}
-      >
-        <Link href="/misc/night-moon">
-          <motion.div
-            className="bg-zinc-800/30 rounded-lg p-6 mb-6 cursor-pointer border border-zinc-600/30 hover:border-zinc-500/50 transition-colors max-w-md"
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
-          >
-            <div className="text-zinc-100 text-lg font-medium text-center">
-              {writing.content}
-            </div>
-          </motion.div>
-        </Link>
-      </motion.div>
-    );
-  }
-
-  return (
-    <motion.div
-      className={`${containerClass}`}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-    >
-      <motion.div
-        className="bg-zinc-800/30 rounded-lg p-6 mb-6 cursor-pointer max-w-md"
-        onClick={onToggle}
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.99 }}
-      >
-        <motion.div
-          initial={false}
-          animate={{ 
-            height: isExpanded ? 'auto' : 'auto',
-            opacity: isExpanded ? 1 : 0.7
-          }}
-          transition={{ duration: 0.3 }}
-          className="overflow-hidden"
-        >
-          <div className={`text-zinc-300 leading-relaxed whitespace-pre-line ${getFontSize(writing.content)}`}>
-            {writing.content}
-          </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  );
-};
+const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function MiscPage() {
-  const [expandedItems, setExpandedItems] = useState<number[]>([]);
-
-  const toggleExpanded = (id: number) => {
-    setExpandedItems(prev => 
-      prev.includes(id) 
-        ? prev.filter(item => item !== id)
-        : [...prev, id]
-    );
-  };
-
-
+  const items = writings.slice(0, -1);
+  const last = writings[writings.length - 1];
   return (
-    <div className="min-h-screen bg-black py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* 错落文本框列表 */}
-        <motion.div
-          className="space-y-4"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          {writings.map((writing, index) => (
-            <WritingCard
-              key={writing.id}
-              writing={writing}
-              isExpanded={expandedItems.includes(writing.id)}
-              onToggle={() => toggleExpanded(writing.id)}
-              index={index}
-              isLast={index === writings.length - 1}
-            />
-          ))}
-        </motion.div>
-      </div>
-    </div>
+    <WorkMain width="max-w-4xl">
+      <p className="mb-16 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">■ 杂 · {items.length} fragments</p>
+      <ol className="space-y-16">
+        {items.map((writing, index) => (
+          <li key={writing.id} className={`flex ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
+            <div className="max-w-md border-l border-zinc-700 pl-5">
+              <p className="mb-3 font-mono text-[10px] tracking-widest text-zinc-500">{pad(index + 1)}</p>
+              <p className="whitespace-pre-line text-lg leading-8 text-zinc-200">{writing.content.trim()}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {last && (
+        <p className="mt-24 text-center">
+          <Link href="/misc/night-moon" className="font-mono text-lg text-zinc-100 underline decoration-zinc-600 underline-offset-8 transition-colors hover:decoration-zinc-100">
+            {last.content} →
+          </Link>
+        </p>
+      )}
+    </WorkMain>
   );
 }

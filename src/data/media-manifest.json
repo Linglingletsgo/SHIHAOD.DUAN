@@ -1547,6 +1547,14 @@
   "v": "mx15jm1c",
   "size": 16529151
  },
+ "videos/glitch-in-the-hive-poster.webp": {
+  "v": "mx40nakb",
+  "size": 37058
+ },
+ "videos/glitch-in-the-hive.mp4": {
+  "v": "mx3zrfz0",
+  "size": 89558207
+ },
  "videos/huan-poster.webp": {
   "v": "mx15uwz9",
   "size": 184238
@@ -1554,5 +1562,21 @@
  "videos/huan.mp4": {
   "v": "mx15j9uy",
   "size": 15143271
+ },
+ "videos/sony-sie-demo-poster.webp": {
+  "v": "mx4056o6",
+  "size": 303438
+ },
+ "videos/sony-sie-demo.mp4": {
+  "v": "mx40ild6",
+  "size": 204460260
+ },
+ "videos/sony-sie-showcase-poster.webp": {
+  "v": "mx40572j",
+  "size": 97838
+ },
+ "videos/sony-sie-showcase.mp4": {
+  "v": "mx40iley",
+  "size": 141818900
  }
 }

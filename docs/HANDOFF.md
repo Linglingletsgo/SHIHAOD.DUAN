@@ -56,7 +56,11 @@ npm run -s build           # 生产构建
 | `/works` | `src/app/works/page.tsx` + `WorksRhizome.tsx` | 全屏生成式根茎图：作品 ↔ 学科的关系随机生长。可拖动节点重长根须、光标是养分、悬停显示封面（砖红「分析框」）；触屏上第一次点作品显示封面并点亮根须，第二次点才进入，点空白处收起 |
 | `/skills` | `src/app/skills/*` | 双语技能索引（2026-11-30 按当前设计系统重做）：顶部等宽读数（技能数 / 类型 / 学科 / 最后更新）；学科筛选是砖红 ○/● 标签，和能力类型目录合在一个索引区；每条技能带编号、砖红学科标签（点一下就按该学科筛选）和「知识 / 工具」读数行。筛选靠 `globals.css` 里按 `data-discipline` / `data-disciplines` 隐藏的规则，只作用于带 `data-disciplines` 的 `article` / `li` |
 | `/about` | `src/app/about/page.tsx` | 调色人像（分析框）+ 简介 + 联系方式列表 |
-| 其他 | `src/app/projects/*`、`other-works/*`、`music/*`、`research/*`、`misc/*` | 各作品详情页，沿用旧版式（颜色随全局主题变成浅色） |
+| 作品详情 | `src/app/other-works/*`、`projects/*` | 共用 `src/components/work/WorkLayout.tsx`：砖红读数（编号 / id / 学科，取自 `works.ts`）+ 等宽标题 + `summary` + 简介；`WorkSection` 分节；页脚「All works / Next」。幻墙灵根用 `ProjectPage.tsx`（视频 + 逐页图片），影片用 `FilmPlayer.tsx` |
+| `/music`、`/music/album/[id]` | `src/app/music/*` | 专辑和歌词数据在 `src/data/music.ts`（两页共用）；专辑页静态生成，播放器是 `AlbumPlayer.tsx`（客户端） |
+| `/research/undergraduate-thesis` | | 论文：同一套页头 + 逐页图片 |
+| `/misc`、`/misc/night-moon` | `src/app/misc/*` | 杂：句子 / 随笔。**站内没有入口（用户决定不加）**，noindex |
+| 404 | `src/app/not-found.tsx` | 同一套页头 |
 
 导航：`src/components/Navigation.tsx`，sticky；在 `/home`、`/works` 上没有底色，只有链接。
 
@@ -116,6 +120,14 @@ npm run -s build           # 生产构建
 - 占位图用视频第一帧（WebP）。
 - 原片移到 `~/cover-sources/`，不要留在 `public/`（会被部署、也能被下载）。
 
+### 完整影片（站内播放，2026-12-01 起）
+
+GLITCH IN THE HIVE、SonySIE（Demo + Visual showcase）的完整影片在站内播放（`src/components/FilmPlayer.tsx`），YouTube 只留播放器下方的小链接（SonySIE 的 YouTube 对应 Visual showcase）。文件在 `public/videos/`（R2，`npm run media:sync`），占位图是同名 `-poster.webp`。
+
+- 原片在外接盘 Acasis：GLITCH `/media/agentdev/Acasis/1学业相关/_FashionFutures/RIF/filmclips/output/final/fullcredits/GLITCH_IN_THE_HIVE.mp4`；SonySIE `…/_FashionFutures/CC/general/video/sonysiedemovideo.mp4`、`VisualShowcase.mov`（都是 4K HEVC 10-bit）。
+- 网页版：1080p H.264 `-preset slow`、yuv420p、bt709 标记、音频直接拷贝（原片是 AAC 320k）、`+faststart`，帧率保持原片。
+- 码率：普通实拍用 CRF 21（GLITCH 2:36 → 86MB）。满屏噗点 / 粒子的生成式画面用 CRF 会爆到 40–70Mbps，要加上限：Showcase `-crf 23 -maxrate 12M -bufsize 24M`（136MB），Demo 噗点太密，12M 会糊，用 `-crf 20 -maxrate 20M -bufsize 40M`（195MB）。换片子时截同一帧局部和原片并排对比再定。
+
 ### 首页开场图：`public/images/opening/`
 
 文件夹里的图随机顺序轮播（`src/data/openingImages.ts` + `HomeView.tsx` 的 `OpeningCarousel`）；只有一张时不轮播。当前只有 `themachine - 00000008.webp`。之前挑过的 6 张候选在 `~/cover-sources/opening-candidates/`。
@@ -172,5 +184,5 @@ npm run -s build           # 生产构建
 - [ ] RightClick 没有封面。
 - 封面的小瑕疵（SonySIE 源只有 1280px、Obfuscation 录屏有鼠标指针、GLITCH 第 1 段带烧录字幕）：用户 2026-11-30 说不需要处理。
 - [ ] `public/images/covers/.smbdelete…`（32MB）是 Samba 删除占用文件时留下的占位，已被 git 忽略；共享盘释放后手动删除。
-- [ ] 作品详情页（幻墙灵根、Glitch、Sony、WaveSync、音乐、论文）还是旧版式，只有颜色跟着变了；如果要统一风格，这是下一块。
+- 全站页面已按当前设计系统统一（2026-12-01）：作品详情、音乐、论文、杂、404。旧的 PDFViewer、SpotlightCard 已删除。
 - 旧的 `docs/design-system.md`（记录改版前的纯黑设计）已删除，当前设计系统见第 4 节。
