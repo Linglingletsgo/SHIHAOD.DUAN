@@ -1,19 +1,23 @@
 'use client';
 
 import { useState } from 'react';
+import DocPages from '@/components/DocPages';
 
+/** 论文逐页图片（scripts/pdf-to-pages.py … 1600 900 --text 生成），原 PDF 仍可单独打开 */
 const versions = [
   {
     id: 'zh',
-    label: 'Chinese Original / 中文原版',
+    label: '中文原版',
     openLabel: 'Open Chinese PDF / 打开中文 PDF',
     url: '/pdfs/undergraduate-thesis-embodied-carbon.pdf',
+    doc: { dir: '/docs/thesis-zh', pages: 85, widths: [900, 1600], aspect: [1600, 2263] },
   },
   {
     id: 'en',
-    label: 'English Translation / 英文翻译版',
+    label: 'English',
     openLabel: 'Open English PDF / 打开英文 PDF',
     url: '/pdfs/undergraduate-thesis-embodied-carbon-en.pdf',
+    doc: { dir: '/docs/thesis-en', pages: 66, widths: [900, 1600], aspect: [1600, 2263] },
   },
 ] as const;
 
@@ -22,44 +26,36 @@ export default function ThesisPdfPreview() {
   const selectedVersion = versions.find((version) => version.id === selectedId) ?? versions[0];
 
   return (
-    <section aria-label="Thesis PDF preview">
-      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="PDF language">
-          {versions.map((version) => (
-            <button
-              key={version.id}
-              type="button"
-              aria-pressed={selectedId === version.id}
-              onClick={() => setSelectedId(version.id)}
-              className="rounded border border-zinc-700 px-3 py-2 font-mono text-xs text-zinc-400 transition-colors hover:border-zinc-400 hover:text-white aria-pressed:border-zinc-200 aria-pressed:text-white"
-            >
-              {version.label}
-            </button>
+    <section aria-label="Thesis pages">
+      <div className="mb-8 flex flex-col gap-4 font-mono text-xs tracking-widest sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex gap-3" role="group" aria-label="Thesis language">
+          {versions.map((version, i) => (
+            <span key={version.id} className="flex gap-3">
+              {i > 0 && <span className="text-zinc-600" aria-hidden="true">/</span>}
+              <button
+                type="button"
+                aria-pressed={selectedId === version.id}
+                onClick={() => setSelectedId(version.id)}
+                className="text-zinc-500 transition-colors hover:text-zinc-100 aria-pressed:text-zinc-100"
+              >
+                {version.label}
+              </button>
+            </span>
           ))}
+          <span className="text-zinc-600">· {selectedVersion.doc.pages} pp.</span>
         </div>
-        <a
-          href={selectedVersion.url}
-          target="_blank"
-          rel="noreferrer"
-          className="font-mono text-sm text-zinc-400 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white"
-        >
+        <a href={selectedVersion.url} target="_blank" rel="noreferrer" className="text-zinc-500 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-zinc-100">
           {selectedVersion.openLabel}
         </a>
       </div>
 
-      <object
+      <DocPages
         key={selectedVersion.id}
-        data={`${selectedVersion.url}#view=FitH`}
-        type="application/pdf"
-        className="h-[75vh] min-h-[640px] w-full border border-zinc-800 bg-zinc-950"
-      >
-        <p className="p-8 text-center text-zinc-400">
-          PDF preview is unavailable in this browser.{' '}
-          <a href={selectedVersion.url} className="underline underline-offset-4">
-            Open the PDF directly.
-          </a>
-        </p>
-      </object>
+        doc={selectedVersion.doc}
+        label={selectedVersion.label}
+        sizes="(min-width: 1024px) 896px, calc(100vw - 48px)"
+        className="mx-auto max-w-4xl"
+      />
     </section>
   );
 }

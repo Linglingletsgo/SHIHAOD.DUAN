@@ -5,7 +5,7 @@ export default function ProjectB() {
     <PDFViewer
       title="墙"
       description=""
-      pdfUrl="/pdfs/qiang.pdf"
+      doc={{ dir: '/docs/qiang', pages: 11, widths: [1200, 2400], aspect: [2400, 1200] }}
       
 
     />

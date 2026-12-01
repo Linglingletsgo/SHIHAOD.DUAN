@@ -1,0 +1,1558 @@
+{
+ "audio/dongcun/冬村.mp3": {
+  "v": "mv4dhaqw",
+  "size": 4496896
+ },
+ "audio/egotoego/Ego to Ego.mp3": {
+  "v": "mv4dharr",
+  "size": 7266334
+ },
+ "audio/hangoutwithme/Hang out with me.mp3": {
+  "v": "mv4dhasm",
+  "size": 7391133
+ },
+ "audio/offthekey/OFF THE KEY.mp3": {
+  "v": "mv4dhath",
+  "size": 7770333
+ },
+ "audio/suifengbaichilou/随风百尺楼.mp3": {
+  "v": "mv4dhau5",
+  "size": 5814813
+ },
+ "audio/wodexinjiaorongziman/01 - Mo Ling - 我的心骄荣自满重制.mp3": {
+  "v": "mv4dhaus",
+  "size": 5935805
+ },
+ "audio/wodexinjiaorongziman/02 - Mo Ling - 长出来.mp3": {
+  "v": "mv4dhavf",
+  "size": 6059633
+ },
+ "audio/wodexinjiaorongziman/03 - Mo Ling - egotism.mp3": {
+  "v": "mv4dhaw2",
+  "size": 5924273
+ },
+ "audio/wodexinjiaorongziman/中性变化.mp3": {
+  "v": "mv4dhawl",
+  "size": 5286016
+ },
+ "audio/wulian/五联Freestyle.mp3": {
+  "v": "mv4dhax6",
+  "size": 5453853
+ },
+ "audio/yaojinzhaimen/要进窄门.mp3": {
+  "v": "mv4dhaxr",
+  "size": 5449053
+ },
+ "audio/yekongduzou/B Side 1.mp3": {
+  "v": "mv4dhayh",
+  "size": 6947606
+ },
+ "audio/yekongduzou/Limited Creativity.mp3": {
+  "v": "mv4dhaz9",
+  "size": 7414177
+ },
+ "audio/yekongduzou/一起面对海浪吧.mp3": {
+  "v": "mv4dhb01",
+  "size": 7340266
+ },
+ "audio/yekongduzou/夜空独奏艺术家.mp3": {
+  "v": "mv4dhb15",
+  "size": 9838186
+ },
+ "docs/gen/01-1200.webp": {
+  "v": "mx3yb5sy",
+  "size": 144252
+ },
+ "docs/gen/01-2400.webp": {
+  "v": "mx3yb5lu",
+  "size": 444390
+ },
+ "docs/gen/02-1200.webp": {
+  "v": "mx3yb6fp",
+  "size": 126960
+ },
+ "docs/gen/02-2400.webp": {
+  "v": "mx3yb6a6",
+  "size": 378402
+ },
+ "docs/gen/03-1200.webp": {
+  "v": "mx3yb70f",
+  "size": 118060
+ },
+ "docs/gen/03-2400.webp": {
+  "v": "mx3yb6v5",
+  "size": 322256
+ },
+ "docs/gen/04-1200.webp": {
+  "v": "mx3yb7o6",
+  "size": 138106
+ },
+ "docs/gen/04-2400.webp": {
+  "v": "mx3yb7ik",
+  "size": 394744
+ },
+ "docs/gen/05-1200.webp": {
+  "v": "mx3yb8au",
+  "size": 139360
+ },
+ "docs/gen/05-2400.webp": {
+  "v": "mx3yb85d",
+  "size": 396634
+ },
+ "docs/huan/01-1200.webp": {
+  "v": "mx3yb1iz",
+  "size": 100148
+ },
+ "docs/huan/01-2400.webp": {
+  "v": "mx3yb1e2",
+  "size": 262602
+ },
+ "docs/huan/02-1200.webp": {
+  "v": "mx3yb22k",
+  "size": 88384
+ },
+ "docs/huan/02-2400.webp": {
+  "v": "mx3yb1y5",
+  "size": 244228
+ },
+ "docs/huan/03-1200.webp": {
+  "v": "mx3yb2kq",
+  "size": 81958
+ },
+ "docs/huan/03-2400.webp": {
+  "v": "mx3yb2g2",
+  "size": 225354
+ },
+ "docs/huan/04-1200.webp": {
+  "v": "mx3yb348",
+  "size": 92302
+ },
+ "docs/huan/04-2400.webp": {
+  "v": "mx3yb2zf",
+  "size": 247080
+ },
+ "docs/huan/05-1200.webp": {
+  "v": "mx3yb3lw",
+  "size": 80666
+ },
+ "docs/huan/05-2400.webp": {
+  "v": "mx3yb3ha",
+  "size": 210410
+ },
+ "docs/huan/06-1200.webp": {
+  "v": "mx3yb4dj",
+  "size": 126260
+ },
+ "docs/huan/06-2400.webp": {
+  "v": "mx3yb47h",
+  "size": 399018
+ },
+ "docs/huan/07-1200.webp": {
+  "v": "mx3yb53n",
+  "size": 141494
+ },
+ "docs/huan/07-2400.webp": {
+  "v": "mx3yb4xb",
+  "size": 384246
+ },
+ "docs/ling/01-1200.webp": {
+  "v": "mx3ybfrv",
+  "size": 173090
+ },
+ "docs/ling/01-2400.webp": {
+  "v": "mx3ybflf",
+  "size": 455744
+ },
+ "docs/ling/02-1200.webp": {
+  "v": "mx3ybggk",
+  "size": 155498
+ },
+ "docs/ling/02-2400.webp": {
+  "v": "mx3ybgak",
+  "size": 426032
+ },
+ "docs/ling/03-1200.webp": {
+  "v": "mx3ybh5w",
+  "size": 150904
+ },
+ "docs/ling/03-2400.webp": {
+  "v": "mx3ybgzv",
+  "size": 432704
+ },
+ "docs/ling/04-1200.webp": {
+  "v": "mx3ybhvq",
+  "size": 154464
+ },
+ "docs/ling/04-2400.webp": {
+  "v": "mx3ybhoy",
+  "size": 448800
+ },
+ "docs/ling/05-1200.webp": {
+  "v": "mx3ybigm",
+  "size": 117634
+ },
+ "docs/ling/05-2400.webp": {
+  "v": "mx3ybibo",
+  "size": 334884
+ },
+ "docs/ling/06-1200.webp": {
+  "v": "mx3ybivc",
+  "size": 58158
+ },
+ "docs/ling/06-2400.webp": {
+  "v": "mx3ybirq",
+  "size": 174454
+ },
+ "docs/ling/07-1200.webp": {
+  "v": "mx3ybj94",
+  "size": 55354
+ },
+ "docs/ling/07-2400.webp": {
+  "v": "mx3ybj5m",
+  "size": 146496
+ },
+ "docs/qiang/01-1200.webp": {
+  "v": "mx3ybd44",
+  "size": 90484
+ },
+ "docs/qiang/01-2400.webp": {
+  "v": "mx3ybcym",
+  "size": 253068
+ },
+ "docs/qiang/02-1200.webp": {
+  "v": "mx3ybdk7",
+  "size": 57894
+ },
+ "docs/qiang/02-2400.webp": {
+  "v": "mx3ybdgb",
+  "size": 173814
+ },
+ "docs/qiang/03-1200.webp": {
+  "v": "mx3ybdy4",
+  "size": 50520
+ },
+ "docs/qiang/03-2400.webp": {
+  "v": "mx3ybdus",
+  "size": 142666
+ },
+ "docs/qiang/04-1200.webp": {
+  "v": "mx3ybeas",
+  "size": 44154
+ },
+ "docs/qiang/04-2400.webp": {
+  "v": "mx3ybe7o",
+  "size": 126998
+ },
+ "docs/qiang/05-1200.webp": {
+  "v": "mx3yberu",
+  "size": 88666
+ },
+ "docs/qiang/05-2400.webp": {
+  "v": "mx3ybenn",
+  "size": 248418
+ },
+ "docs/qiang/06-1200.webp": {
+  "v": "mx3ybfdh",
+  "size": 124618
+ },
+ "docs/qiang/06-2400.webp": {
+  "v": "mx3ybf84",
+  "size": 373170
+ },
+ "docs/qiang/07-1200.webp": {
+  "v": "mx3ybfwx",
+  "size": 104106
+ },
+ "docs/qiang/07-2400.webp": {
+  "v": "mx3ybfs6",
+  "size": 301094
+ },
+ "docs/qiang/08-1200.webp": {
+  "v": "mx3ybggc",
+  "size": 99198
+ },
+ "docs/qiang/08-2400.webp": {
+  "v": "mx3ybgbq",
+  "size": 286588
+ },
+ "docs/qiang/09-1200.webp": {
+  "v": "mx3ybh07",
+  "size": 92924
+ },
+ "docs/qiang/09-2400.webp": {
+  "v": "mx3ybgvl",
+  "size": 271714
+ },
+ "docs/qiang/10-1200.webp": {
+  "v": "mx3ybhn8",
+  "size": 119924
+ },
+ "docs/qiang/10-2400.webp": {
+  "v": "mx3ybhhz",
+  "size": 391058
+ },
+ "docs/qiang/11-1200.webp": {
+  "v": "mx3ybi75",
+  "size": 102218
+ },
+ "docs/qiang/11-2400.webp": {
+  "v": "mx3ybi2a",
+  "size": 300716
+ },
+ "docs/thesis-en/01-1600.webp": {
+  "v": "mx3yfeh1",
+  "size": 35724
+ },
+ "docs/thesis-en/01-900.webp": {
+  "v": "mx3yhnik",
+  "size": 29328
+ },
+ "docs/thesis-en/02-1600.webp": {
+  "v": "mx3yffsu",
+  "size": 86938
+ },
+ "docs/thesis-en/02-900.webp": {
+  "v": "mx3yhnkm",
+  "size": 94258
+ },
+ "docs/thesis-en/03-1600.webp": {
+  "v": "mx3yfixk",
+  "size": 60274
+ },
+ "docs/thesis-en/03-900.webp": {
+  "v": "mx3yhnjk",
+  "size": 59296
+ },
+ "docs/thesis-en/04-1600.webp": {
+  "v": "mx3yfj53",
+  "size": 51542
+ },
+ "docs/thesis-en/04-900.webp": {
+  "v": "mx3yhnjz",
+  "size": 48314
+ },
+ "docs/thesis-en/05-1600.webp": {
+  "v": "mx3yfkuu",
+  "size": 60378
+ },
+ "docs/thesis-en/05-900.webp": {
+  "v": "mx3yhnpn",
+  "size": 73218
+ },
+ "docs/thesis-en/06-1600.webp": {
+  "v": "mx3yfjd3",
+  "size": 26238
+ },
+ "docs/thesis-en/06-900.webp": {
+  "v": "mx3yhno1",
+  "size": 23722
+ },
+ "docs/thesis-en/07-1600.webp": {
+  "v": "mx3yfl5v",
+  "size": 92190
+ },
+ "docs/thesis-en/07-900.webp": {
+  "v": "mx3yhnpc",
+  "size": 108506
+ },
+ "docs/thesis-en/08-1600.webp": {
+  "v": "mx3yfmw9",
+  "size": 115628
+ },
+ "docs/thesis-en/08-900.webp": {
+  "v": "mx3yhntu",
+  "size": 147536
+ },
+ "docs/thesis-en/09-1600.webp": {
+  "v": "mx3yfp54",
+  "size": 109442
+ },
+ "docs/thesis-en/09-900.webp": {
+  "v": "mx3yhnq2",
+  "size": 131320
+ },
+ "docs/thesis-en/10-1600.webp": {
+  "v": "mx3yfpjg",
+  "size": 117328
+ },
+ "docs/thesis-en/10-900.webp": {
+  "v": "mx3yhnr5",
+  "size": 144994
+ },
+ "docs/thesis-en/11-1600.webp": {
+  "v": "mx3yfq93",
+  "size": 121124
+ },
+ "docs/thesis-en/11-900.webp": {
+  "v": "mx3yhnxd",
+  "size": 150982
+ },
+ "docs/thesis-en/12-1600.webp": {
+  "v": "mx3yfrna",
+  "size": 112686
+ },
+ "docs/thesis-en/12-900.webp": {
+  "v": "mx3yhnys",
+  "size": 140314
+ },
+ "docs/thesis-en/13-1600.webp": {
+  "v": "mx3yfs1q",
+  "size": 114238
+ },
+ "docs/thesis-en/13-900.webp": {
+  "v": "mx3yho19",
+  "size": 132142
+ },
+ "docs/thesis-en/14-1600.webp": {
+  "v": "mx3yft2i",
+  "size": 83966
+ },
+ "docs/thesis-en/14-900.webp": {
+  "v": "mx3yhnvo",
+  "size": 71118
+ },
+ "docs/thesis-en/15-1600.webp": {
+  "v": "mx3yfvd5",
+  "size": 47330
+ },
+ "docs/thesis-en/15-900.webp": {
+  "v": "mx3yhnwp",
+  "size": 46818
+ },
+ "docs/thesis-en/16-1600.webp": {
+  "v": "mx3yfwuf",
+  "size": 80052
+ },
+ "docs/thesis-en/16-900.webp": {
+  "v": "mx3yho0d",
+  "size": 91670
+ },
+ "docs/thesis-en/17-1600.webp": {
+  "v": "mx3yfxut",
+  "size": 90430
+ },
+ "docs/thesis-en/17-900.webp": {
+  "v": "mx3yho6w",
+  "size": 71934
+ },
+ "docs/thesis-en/18-1600.webp": {
+  "v": "mx3yfy84",
+  "size": 84942
+ },
+ "docs/thesis-en/18-900.webp": {
+  "v": "mx3yho6z",
+  "size": 86762
+ },
+ "docs/thesis-en/19-1600.webp": {
+  "v": "mx3yfz87",
+  "size": 108322
+ },
+ "docs/thesis-en/19-900.webp": {
+  "v": "mx3yho6j",
+  "size": 111924
+ },
+ "docs/thesis-en/20-1600.webp": {
+  "v": "mx3yfzmn",
+  "size": 111406
+ },
+ "docs/thesis-en/20-900.webp": {
+  "v": "mx3yho7m",
+  "size": 120454
+ },
+ "docs/thesis-en/21-1600.webp": {
+  "v": "mx3yg0ix",
+  "size": 62840
+ },
+ "docs/thesis-en/21-900.webp": {
+  "v": "mx3yho5b",
+  "size": 67224
+ },
+ "docs/thesis-en/22-1600.webp": {
+  "v": "mx3yg41g",
+  "size": 112174
+ },
+ "docs/thesis-en/22-900.webp": {
+  "v": "mx3yho7g",
+  "size": 122664
+ },
+ "docs/thesis-en/23-1600.webp": {
+  "v": "mx3yg3xs",
+  "size": 81602
+ },
+ "docs/thesis-en/23-900.webp": {
+  "v": "mx3yhod3",
+  "size": 88744
+ },
+ "docs/thesis-en/24-1600.webp": {
+  "v": "mx3yg3oo",
+  "size": 36250
+ },
+ "docs/thesis-en/24-900.webp": {
+  "v": "mx3yhoaa",
+  "size": 29646
+ },
+ "docs/thesis-en/25-1600.webp": {
+  "v": "mx3yg5as",
+  "size": 40622
+ },
+ "docs/thesis-en/25-900.webp": {
+  "v": "mx3yhoat",
+  "size": 25984
+ },
+ "docs/thesis-en/26-1600.webp": {
+  "v": "mx3yg7zt",
+  "size": 116596
+ },
+ "docs/thesis-en/26-900.webp": {
+  "v": "mx3yhoem",
+  "size": 138820
+ },
+ "docs/thesis-en/27-1600.webp": {
+  "v": "mx3yg6ha",
+  "size": 108060
+ },
+ "docs/thesis-en/27-900.webp": {
+  "v": "mx3yhodi",
+  "size": 97284
+ },
+ "docs/thesis-en/28-1600.webp": {
+  "v": "mx3yg82c",
+  "size": 83542
+ },
+ "docs/thesis-en/28-900.webp": {
+  "v": "mx3yhoid",
+  "size": 76924
+ },
+ "docs/thesis-en/29-1600.webp": {
+  "v": "mx3yga4a",
+  "size": 39150
+ },
+ "docs/thesis-en/29-900.webp": {
+  "v": "mx3yhod5",
+  "size": 24936
+ },
+ "docs/thesis-en/30-1600.webp": {
+  "v": "mx3ygbk1",
+  "size": 123200
+ },
+ "docs/thesis-en/30-900.webp": {
+  "v": "mx3yhojp",
+  "size": 140650
+ },
+ "docs/thesis-en/31-1600.webp": {
+  "v": "mx3ygatz",
+  "size": 100978
+ },
+ "docs/thesis-en/31-900.webp": {
+  "v": "mx3yhoky",
+  "size": 97148
+ },
+ "docs/thesis-en/32-1600.webp": {
+  "v": "mx3ygc3t",
+  "size": 108198
+ },
+ "docs/thesis-en/32-900.webp": {
+  "v": "mx3yhojf",
+  "size": 110900
+ },
+ "docs/thesis-en/33-1600.webp": {
+  "v": "mx3ygdi5",
+  "size": 54952
+ },
+ "docs/thesis-en/33-900.webp": {
+  "v": "mx3yhole",
+  "size": 60010
+ },
+ "docs/thesis-en/34-1600.webp": {
+  "v": "mx3ygehf",
+  "size": 65606
+ },
+ "docs/thesis-en/34-900.webp": {
+  "v": "mx3yhok6",
+  "size": 65772
+ },
+ "docs/thesis-en/35-1600.webp": {
+  "v": "mx3ygezl",
+  "size": 66300
+ },
+ "docs/thesis-en/35-900.webp": {
+  "v": "mx3yhomh",
+  "size": 42118
+ },
+ "docs/thesis-en/36-1600.webp": {
+  "v": "mx3ygfdh",
+  "size": 22532
+ },
+ "docs/thesis-en/36-900.webp": {
+  "v": "mx3yhom2",
+  "size": 11846
+ },
+ "docs/thesis-en/37-1600.webp": {
+  "v": "mx3ygigb",
+  "size": 84844
+ },
+ "docs/thesis-en/37-900.webp": {
+  "v": "mx3yhopn",
+  "size": 89508
+ },
+ "docs/thesis-en/38-1600.webp": {
+  "v": "mx3ygi4e",
+  "size": 95908
+ },
+ "docs/thesis-en/38-900.webp": {
+  "v": "mx3yhoq3",
+  "size": 94076
+ },
+ "docs/thesis-en/39-1600.webp": {
+  "v": "mx3ygijs",
+  "size": 104866
+ },
+ "docs/thesis-en/39-900.webp": {
+  "v": "mx3yhory",
+  "size": 108638
+ },
+ "docs/thesis-en/40-1600.webp": {
+  "v": "mx3ygj0c",
+  "size": 44560
+ },
+ "docs/thesis-en/40-900.webp": {
+  "v": "mx3yhopk",
+  "size": 41458
+ },
+ "docs/thesis-en/41-1600.webp": {
+  "v": "mx3ygix9",
+  "size": 33012
+ },
+ "docs/thesis-en/41-900.webp": {
+  "v": "mx3yhooq",
+  "size": 21178
+ },
+ "docs/thesis-en/42-1600.webp": {
+  "v": "mx3ygloe",
+  "size": 116570
+ },
+ "docs/thesis-en/42-900.webp": {
+  "v": "mx3yhosg",
+  "size": 133184
+ },
+ "docs/thesis-en/43-1600.webp": {
+  "v": "mx3ygo27",
+  "size": 87826
+ },
+ "docs/thesis-en/43-900.webp": {
+  "v": "mx3yhou6",
+  "size": 103942
+ },
+ "docs/thesis-en/44-1600.webp": {
+  "v": "mx3ygosx",
+  "size": 90686
+ },
+ "docs/thesis-en/44-900.webp": {
+  "v": "mx3yhoux",
+  "size": 90904
+ },
+ "docs/thesis-en/45-1600.webp": {
+  "v": "mx3ygpib",
+  "size": 87626
+ },
+ "docs/thesis-en/45-900.webp": {
+  "v": "mx3yhovq",
+  "size": 94990
+ },
+ "docs/thesis-en/46-1600.webp": {
+  "v": "mx3ygpv6",
+  "size": 95596
+ },
+ "docs/thesis-en/46-900.webp": {
+  "v": "mx3yhov4",
+  "size": 78790
+ },
+ "docs/thesis-en/47-1600.webp": {
+  "v": "mx3ygpw8",
+  "size": 116222
+ },
+ "docs/thesis-en/47-900.webp": {
+  "v": "mx3yhoyl",
+  "size": 103896
+ },
+ "docs/thesis-en/48-1600.webp": {
+  "v": "mx3yguw8",
+  "size": 121660
+ },
+ "docs/thesis-en/48-900.webp": {
+  "v": "mx3yhoxw",
+  "size": 108782
+ },
+ "docs/thesis-en/49-1600.webp": {
+  "v": "mx3ygwk2",
+  "size": 111424
+ },
+ "docs/thesis-en/49-900.webp": {
+  "v": "mx3yhozm",
+  "size": 104430
+ },
+ "docs/thesis-en/50-1600.webp": {
+  "v": "mx3ygvsh",
+  "size": 63394
+ },
+ "docs/thesis-en/50-900.webp": {
+  "v": "mx3yhozq",
+  "size": 53556
+ },
+ "docs/thesis-en/51-1600.webp": {
+  "v": "mx3ygvlx",
+  "size": 39276
+ },
+ "docs/thesis-en/51-900.webp": {
+  "v": "mx3yhoz4",
+  "size": 37458
+ },
+ "docs/thesis-en/52-1600.webp": {
+  "v": "mx3ygvvm",
+  "size": 56490
+ },
+ "docs/thesis-en/52-900.webp": {
+  "v": "mx3yhp0q",
+  "size": 59650
+ },
+ "docs/thesis-en/53-1600.webp": {
+  "v": "mx3ygwqh",
+  "size": 69930
+ },
+ "docs/thesis-en/53-900.webp": {
+  "v": "mx3yhp2m",
+  "size": 71536
+ },
+ "docs/thesis-en/54-1600.webp": {
+  "v": "mx3yh0ot",
+  "size": 48184
+ },
+ "docs/thesis-en/54-900.webp": {
+  "v": "mx3yhp46",
+  "size": 50468
+ },
+ "docs/thesis-en/55-1600.webp": {
+  "v": "mx3yh0vl",
+  "size": 48372
+ },
+ "docs/thesis-en/55-900.webp": {
+  "v": "mx3yhp3w",
+  "size": 59726
+ },
+ "docs/thesis-en/56-1600.webp": {
+  "v": "mx3yh1jn",
+  "size": 66952
+ },
+ "docs/thesis-en/56-900.webp": {
+  "v": "mx3yhp4c",
+  "size": 64478
+ },
+ "docs/thesis-en/57-1600.webp": {
+  "v": "mx3yh1fn",
+  "size": 37184
+ },
+ "docs/thesis-en/57-900.webp": {
+  "v": "mx3yhp2i",
+  "size": 23426
+ },
+ "docs/thesis-en/58-1600.webp": {
+  "v": "mx3yh2im",
+  "size": 34694
+ },
+ "docs/thesis-en/58-900.webp": {
+  "v": "mx3yhp3y",
+  "size": 23366
+ },
+ "docs/thesis-en/59-1600.webp": {
+  "v": "mx3yh3ia",
+  "size": 32566
+ },
+ "docs/thesis-en/59-900.webp": {
+  "v": "mx3yhp5b",
+  "size": 22986
+ },
+ "docs/thesis-en/60-1600.webp": {
+  "v": "mx3yh51a",
+  "size": 31000
+ },
+ "docs/thesis-en/60-900.webp": {
+  "v": "mx3yhp5d",
+  "size": 23128
+ },
+ "docs/thesis-en/61-1600.webp": {
+  "v": "mx3yh5j7",
+  "size": 33250
+ },
+ "docs/thesis-en/61-900.webp": {
+  "v": "mx3yhp6q",
+  "size": 23860
+ },
+ "docs/thesis-en/62-1600.webp": {
+  "v": "mx3yh6h0",
+  "size": 66602
+ },
+ "docs/thesis-en/62-900.webp": {
+  "v": "mx3yhp8n",
+  "size": 54494
+ },
+ "docs/thesis-en/63-1600.webp": {
+  "v": "mx3yh661",
+  "size": 54566
+ },
+ "docs/thesis-en/63-900.webp": {
+  "v": "mx3yhp9d",
+  "size": 52578
+ },
+ "docs/thesis-en/64-1600.webp": {
+  "v": "mx3yh6qd",
+  "size": 51002
+ },
+ "docs/thesis-en/64-900.webp": {
+  "v": "mx3yhp8z",
+  "size": 60964
+ },
+ "docs/thesis-en/65-1600.webp": {
+  "v": "mx3yh7h3",
+  "size": 57640
+ },
+ "docs/thesis-en/65-900.webp": {
+  "v": "mx3yhpa0",
+  "size": 64892
+ },
+ "docs/thesis-en/66-1600.webp": {
+  "v": "mx3yh8v2",
+  "size": 24920
+ },
+ "docs/thesis-en/66-900.webp": {
+  "v": "mx3yhp8z",
+  "size": 24650
+ },
+ "docs/thesis-zh/01-1600.webp": {
+  "v": "mx3yd4s6",
+  "size": 119492
+ },
+ "docs/thesis-zh/01-900.webp": {
+  "v": "mx3yhkuq",
+  "size": 32476
+ },
+ "docs/thesis-zh/02-1600.webp": {
+  "v": "mx3yd5us",
+  "size": 108994
+ },
+ "docs/thesis-zh/02-900.webp": {
+  "v": "mx3yhkzk",
+  "size": 51340
+ },
+ "docs/thesis-zh/03-1600.webp": {
+  "v": "mx3yd604",
+  "size": 163300
+ },
+ "docs/thesis-zh/03-900.webp": {
+  "v": "mx3yhl21",
+  "size": 92186
+ },
+ "docs/thesis-zh/04-1600.webp": {
+  "v": "mx3yd5vr",
+  "size": 106214
+ },
+ "docs/thesis-zh/04-900.webp": {
+  "v": "mx3yhkzt",
+  "size": 95814
+ },
+ "docs/thesis-zh/05-1600.webp": {
+  "v": "mx3yd546",
+  "size": 59388
+ },
+ "docs/thesis-zh/05-900.webp": {
+  "v": "mx3yhl1u",
+  "size": 49982
+ },
+ "docs/thesis-zh/06-1600.webp": {
+  "v": "mx3yd4rl",
+  "size": 61926
+ },
+ "docs/thesis-zh/06-900.webp": {
+  "v": "mx3yhkwi",
+  "size": 44642
+ },
+ "docs/thesis-zh/07-1600.webp": {
+  "v": "mx3yd9c1",
+  "size": 84574
+ },
+ "docs/thesis-zh/07-900.webp": {
+  "v": "mx3yhkzy",
+  "size": 59226
+ },
+ "docs/thesis-zh/08-1600.webp": {
+  "v": "mx3yd86x",
+  "size": 9132
+ },
+ "docs/thesis-zh/08-900.webp": {
+  "v": "mx3yhkzp",
+  "size": 6130
+ },
+ "docs/thesis-zh/09-1600.webp": {
+  "v": "mx3ydbbj",
+  "size": 191950
+ },
+ "docs/thesis-zh/09-900.webp": {
+  "v": "mx3yhlhc",
+  "size": 104606
+ },
+ "docs/thesis-zh/10-1600.webp": {
+  "v": "mx3ydcls",
+  "size": 213476
+ },
+ "docs/thesis-zh/10-900.webp": {
+  "v": "mx3yhleo",
+  "size": 115528
+ },
+ "docs/thesis-zh/11-1600.webp": {
+  "v": "mx3ydd0b",
+  "size": 181306
+ },
+ "docs/thesis-zh/11-900.webp": {
+  "v": "mx3yhl7f",
+  "size": 102190
+ },
+ "docs/thesis-zh/12-1600.webp": {
+  "v": "mx3yddrx",
+  "size": 202338
+ },
+ "docs/thesis-zh/12-900.webp": {
+  "v": "mx3yhlbg",
+  "size": 110128
+ },
+ "docs/thesis-zh/13-1600.webp": {
+  "v": "mx3yde3o",
+  "size": 223692
+ },
+ "docs/thesis-zh/13-900.webp": {
+  "v": "mx3yhl8x",
+  "size": 120854
+ },
+ "docs/thesis-zh/14-1600.webp": {
+  "v": "mx3ydgj4",
+  "size": 198988
+ },
+ "docs/thesis-zh/14-900.webp": {
+  "v": "mx3yhlbd",
+  "size": 111450
+ },
+ "docs/thesis-zh/15-1600.webp": {
+  "v": "mx3ydiyg",
+  "size": 180190
+ },
+ "docs/thesis-zh/15-900.webp": {
+  "v": "mx3yhlfu",
+  "size": 101046
+ },
+ "docs/thesis-zh/16-1600.webp": {
+  "v": "mx3ydkk3",
+  "size": 145768
+ },
+ "docs/thesis-zh/16-900.webp": {
+  "v": "mx3yhlee",
+  "size": 76036
+ },
+ "docs/thesis-zh/17-1600.webp": {
+  "v": "mx3ydi74",
+  "size": 96074
+ },
+ "docs/thesis-zh/17-900.webp": {
+  "v": "mx3yhlja",
+  "size": 64896
+ },
+ "docs/thesis-zh/18-1600.webp": {
+  "v": "mx3ydjd5",
+  "size": 58988
+ },
+ "docs/thesis-zh/18-900.webp": {
+  "v": "mx3yhljn",
+  "size": 26006
+ },
+ "docs/thesis-zh/19-1600.webp": {
+  "v": "mx3ydmzh",
+  "size": 163548
+ },
+ "docs/thesis-zh/19-900.webp": {
+  "v": "mx3yhlmz",
+  "size": 94106
+ },
+ "docs/thesis-zh/20-1600.webp": {
+  "v": "mx3ydnf9",
+  "size": 99664
+ },
+ "docs/thesis-zh/20-900.webp": {
+  "v": "mx3yhlox",
+  "size": 46008
+ },
+ "docs/thesis-zh/21-1600.webp": {
+  "v": "mx3ydoq9",
+  "size": 97822
+ },
+ "docs/thesis-zh/21-900.webp": {
+  "v": "mx3yhlly",
+  "size": 56352
+ },
+ "docs/thesis-zh/22-1600.webp": {
+  "v": "mx3ydpq6",
+  "size": 156820
+ },
+ "docs/thesis-zh/22-900.webp": {
+  "v": "mx3yhlnb",
+  "size": 80118
+ },
+ "docs/thesis-zh/23-1600.webp": {
+  "v": "mx3ydriv",
+  "size": 167636
+ },
+ "docs/thesis-zh/23-900.webp": {
+  "v": "mx3yhlq9",
+  "size": 86286
+ },
+ "docs/thesis-zh/24-1600.webp": {
+  "v": "mx3ydsff",
+  "size": 178082
+ },
+ "docs/thesis-zh/24-900.webp": {
+  "v": "mx3yhlv4",
+  "size": 100388
+ },
+ "docs/thesis-zh/25-1600.webp": {
+  "v": "mx3ydum6",
+  "size": 188030
+ },
+ "docs/thesis-zh/25-900.webp": {
+  "v": "mx3yhlt2",
+  "size": 107416
+ },
+ "docs/thesis-zh/26-1600.webp": {
+  "v": "mx3ydtlg",
+  "size": 104902
+ },
+ "docs/thesis-zh/26-900.webp": {
+  "v": "mx3yhlrk",
+  "size": 51300
+ },
+ "docs/thesis-zh/27-1600.webp": {
+  "v": "mx3ydv5e",
+  "size": 161910
+ },
+ "docs/thesis-zh/27-900.webp": {
+  "v": "mx3yhlss",
+  "size": 99180
+ },
+ "docs/thesis-zh/28-1600.webp": {
+  "v": "mx3ydwnr",
+  "size": 169598
+ },
+ "docs/thesis-zh/28-900.webp": {
+  "v": "mx3yhlxs",
+  "size": 93250
+ },
+ "docs/thesis-zh/29-1600.webp": {
+  "v": "mx3ydx61",
+  "size": 142024
+ },
+ "docs/thesis-zh/29-900.webp": {
+  "v": "mx3yhlwm",
+  "size": 68248
+ },
+ "docs/thesis-zh/30-1600.webp": {
+  "v": "mx3ydyig",
+  "size": 141020
+ },
+ "docs/thesis-zh/30-900.webp": {
+  "v": "mx3yhlwy",
+  "size": 70414
+ },
+ "docs/thesis-zh/31-1600.webp": {
+  "v": "mx3ye03u",
+  "size": 135250
+ },
+ "docs/thesis-zh/31-900.webp": {
+  "v": "mx3yhly8",
+  "size": 84588
+ },
+ "docs/thesis-zh/32-1600.webp": {
+  "v": "mx3ye2wn",
+  "size": 164428
+ },
+ "docs/thesis-zh/32-900.webp": {
+  "v": "mx3yhlzi",
+  "size": 92692
+ },
+ "docs/thesis-zh/33-1600.webp": {
+  "v": "mx3ye1zp",
+  "size": 140466
+ },
+ "docs/thesis-zh/33-900.webp": {
+  "v": "mx3yhm00",
+  "size": 70058
+ },
+ "docs/thesis-zh/34-1600.webp": {
+  "v": "mx3ye391",
+  "size": 159532
+ },
+ "docs/thesis-zh/34-900.webp": {
+  "v": "mx3yhm2n",
+  "size": 67390
+ },
+ "docs/thesis-zh/35-1600.webp": {
+  "v": "mx3ye4m8",
+  "size": 170472
+ },
+ "docs/thesis-zh/35-900.webp": {
+  "v": "mx3yhm2s",
+  "size": 99922
+ },
+ "docs/thesis-zh/36-1600.webp": {
+  "v": "mx3ye3gb",
+  "size": 63134
+ },
+ "docs/thesis-zh/36-900.webp": {
+  "v": "mx3yhm26",
+  "size": 31300
+ },
+ "docs/thesis-zh/37-1600.webp": {
+  "v": "mx3ye75j",
+  "size": 158514
+ },
+ "docs/thesis-zh/37-900.webp": {
+  "v": "mx3yhm76",
+  "size": 84226
+ },
+ "docs/thesis-zh/38-1600.webp": {
+  "v": "mx3ye8p9",
+  "size": 162688
+ },
+ "docs/thesis-zh/38-900.webp": {
+  "v": "mx3yhm7e",
+  "size": 89880
+ },
+ "docs/thesis-zh/39-1600.webp": {
+  "v": "mx3ye8r3",
+  "size": 137642
+ },
+ "docs/thesis-zh/39-900.webp": {
+  "v": "mx3yhm57",
+  "size": 76416
+ },
+ "docs/thesis-zh/40-1600.webp": {
+  "v": "mx3yeavt",
+  "size": 171370
+ },
+ "docs/thesis-zh/40-900.webp": {
+  "v": "mx3yhm8m",
+  "size": 92100
+ },
+ "docs/thesis-zh/41-1600.webp": {
+  "v": "mx3yea8y",
+  "size": 121972
+ },
+ "docs/thesis-zh/41-900.webp": {
+  "v": "mx3yhm7j",
+  "size": 70366
+ },
+ "docs/thesis-zh/42-1600.webp": {
+  "v": "mx3yeb80",
+  "size": 108598
+ },
+ "docs/thesis-zh/42-900.webp": {
+  "v": "mx3yhm80",
+  "size": 63906
+ },
+ "docs/thesis-zh/43-1600.webp": {
+  "v": "mx3yecja",
+  "size": 140568
+ },
+ "docs/thesis-zh/43-900.webp": {
+  "v": "mx3yhmaj",
+  "size": 69144
+ },
+ "docs/thesis-zh/44-1600.webp": {
+  "v": "mx3yeev0",
+  "size": 134598
+ },
+ "docs/thesis-zh/44-900.webp": {
+  "v": "mx3yhmhn",
+  "size": 74992
+ },
+ "docs/thesis-zh/45-1600.webp": {
+  "v": "mx3yecun",
+  "size": 46704
+ },
+ "docs/thesis-zh/45-900.webp": {
+  "v": "mx3yhmdh",
+  "size": 21740
+ },
+ "docs/thesis-zh/46-1600.webp": {
+  "v": "mx3yeh0u",
+  "size": 179506
+ },
+ "docs/thesis-zh/46-900.webp": {
+  "v": "mx3yhmev",
+  "size": 95872
+ },
+ "docs/thesis-zh/47-1600.webp": {
+  "v": "mx3yehgy",
+  "size": 156156
+ },
+ "docs/thesis-zh/47-900.webp": {
+  "v": "mx3yhme5",
+  "size": 96576
+ },
+ "docs/thesis-zh/48-1600.webp": {
+  "v": "mx3yejfn",
+  "size": 196844
+ },
+ "docs/thesis-zh/48-900.webp": {
+  "v": "mx3yhmf9",
+  "size": 106686
+ },
+ "docs/thesis-zh/49-1600.webp": {
+  "v": "mx3yeibk",
+  "size": 190928
+ },
+ "docs/thesis-zh/49-900.webp": {
+  "v": "mx3yhmhn",
+  "size": 103214
+ },
+ "docs/thesis-zh/50-1600.webp": {
+  "v": "mx3yehno",
+  "size": 106658
+ },
+ "docs/thesis-zh/50-900.webp": {
+  "v": "mx3yhmk5",
+  "size": 53230
+ },
+ "docs/thesis-zh/51-1600.webp": {
+  "v": "mx3yenha",
+  "size": 180838
+ },
+ "docs/thesis-zh/51-900.webp": {
+  "v": "mx3yhmkf",
+  "size": 102470
+ },
+ "docs/thesis-zh/52-1600.webp": {
+  "v": "mx3yep78",
+  "size": 159834
+ },
+ "docs/thesis-zh/52-900.webp": {
+  "v": "mx3yhmmm",
+  "size": 87758
+ },
+ "docs/thesis-zh/53-1600.webp": {
+  "v": "mx3yeo0o",
+  "size": 111834
+ },
+ "docs/thesis-zh/53-900.webp": {
+  "v": "mx3yhmly",
+  "size": 69346
+ },
+ "docs/thesis-zh/54-1600.webp": {
+  "v": "mx3yeq32",
+  "size": 135144
+ },
+ "docs/thesis-zh/54-900.webp": {
+  "v": "mx3yhmms",
+  "size": 81324
+ },
+ "docs/thesis-zh/55-1600.webp": {
+  "v": "mx3yeqd7",
+  "size": 108134
+ },
+ "docs/thesis-zh/55-900.webp": {
+  "v": "mx3yhmrt",
+  "size": 78812
+ },
+ "docs/thesis-zh/56-1600.webp": {
+  "v": "mx3yerdn",
+  "size": 120326
+ },
+ "docs/thesis-zh/56-900.webp": {
+  "v": "mx3yhms8",
+  "size": 74490
+ },
+ "docs/thesis-zh/57-1600.webp": {
+  "v": "mx3yetf1",
+  "size": 58816
+ },
+ "docs/thesis-zh/57-900.webp": {
+  "v": "mx3yhms6",
+  "size": 46856
+ },
+ "docs/thesis-zh/58-1600.webp": {
+  "v": "mx3yesv4",
+  "size": 46944
+ },
+ "docs/thesis-zh/58-900.webp": {
+  "v": "mx3yhmqh",
+  "size": 24284
+ },
+ "docs/thesis-zh/59-1600.webp": {
+  "v": "mx3yev9l",
+  "size": 66938
+ },
+ "docs/thesis-zh/59-900.webp": {
+  "v": "mx3yhms4",
+  "size": 60832
+ },
+ "docs/thesis-zh/60-1600.webp": {
+  "v": "mx3yevxv",
+  "size": 72608
+ },
+ "docs/thesis-zh/60-900.webp": {
+  "v": "mx3yhmt2",
+  "size": 54174
+ },
+ "docs/thesis-zh/61-1600.webp": {
+  "v": "mx3yevpt",
+  "size": 49624
+ },
+ "docs/thesis-zh/61-900.webp": {
+  "v": "mx3yhmwu",
+  "size": 49394
+ },
+ "docs/thesis-zh/62-1600.webp": {
+  "v": "mx3yewez",
+  "size": 35548
+ },
+ "docs/thesis-zh/62-900.webp": {
+  "v": "mx3yhmzw",
+  "size": 29378
+ },
+ "docs/thesis-zh/63-1600.webp": {
+  "v": "mx3yewv6",
+  "size": 36350
+ },
+ "docs/thesis-zh/63-900.webp": {
+  "v": "mx3yhmwz",
+  "size": 21458
+ },
+ "docs/thesis-zh/64-1600.webp": {
+  "v": "mx3yezka",
+  "size": 86520
+ },
+ "docs/thesis-zh/64-900.webp": {
+  "v": "mx3yhn0o",
+  "size": 89078
+ },
+ "docs/thesis-zh/65-1600.webp": {
+  "v": "mx3yf0w7",
+  "size": 44210
+ },
+ "docs/thesis-zh/65-900.webp": {
+  "v": "mx3yhmxm",
+  "size": 56398
+ },
+ "docs/thesis-zh/66-1600.webp": {
+  "v": "mx3yf0nb",
+  "size": 63284
+ },
+ "docs/thesis-zh/66-900.webp": {
+  "v": "mx3yhmxv",
+  "size": 36782
+ },
+ "docs/thesis-zh/67-1600.webp": {
+  "v": "mx3yf0xk",
+  "size": 56246
+ },
+ "docs/thesis-zh/67-900.webp": {
+  "v": "mx3yhn2k",
+  "size": 40078
+ },
+ "docs/thesis-zh/68-1600.webp": {
+  "v": "mx3yf0o5",
+  "size": 61610
+ },
+ "docs/thesis-zh/68-900.webp": {
+  "v": "mx3yhn1e",
+  "size": 39134
+ },
+ "docs/thesis-zh/69-1600.webp": {
+  "v": "mx3yf19x",
+  "size": 55956
+ },
+ "docs/thesis-zh/69-900.webp": {
+  "v": "mx3yhn24",
+  "size": 39754
+ },
+ "docs/thesis-zh/70-1600.webp": {
+  "v": "mx3yf5fd",
+  "size": 62948
+ },
+ "docs/thesis-zh/70-900.webp": {
+  "v": "mx3yhn2g",
+  "size": 39308
+ },
+ "docs/thesis-zh/71-1600.webp": {
+  "v": "mx3yf5d0",
+  "size": 60206
+ },
+ "docs/thesis-zh/71-900.webp": {
+  "v": "mx3yhn4l",
+  "size": 36540
+ },
+ "docs/thesis-zh/72-1600.webp": {
+  "v": "mx3yf5t4",
+  "size": 61668
+ },
+ "docs/thesis-zh/72-900.webp": {
+  "v": "mx3yhn83",
+  "size": 39480
+ },
+ "docs/thesis-zh/73-1600.webp": {
+  "v": "mx3yf5rb",
+  "size": 66324
+ },
+ "docs/thesis-zh/73-900.webp": {
+  "v": "mx3yhn60",
+  "size": 43716
+ },
+ "docs/thesis-zh/74-1600.webp": {
+  "v": "mx3yf63o",
+  "size": 60698
+ },
+ "docs/thesis-zh/74-900.webp": {
+  "v": "mx3yhn6c",
+  "size": 36288
+ },
+ "docs/thesis-zh/75-1600.webp": {
+  "v": "mx3yf6c9",
+  "size": 62210
+ },
+ "docs/thesis-zh/75-900.webp": {
+  "v": "mx3yhn8r",
+  "size": 42558
+ },
+ "docs/thesis-zh/76-1600.webp": {
+  "v": "mx3yf9gj",
+  "size": 58760
+ },
+ "docs/thesis-zh/76-900.webp": {
+  "v": "mx3yhn7l",
+  "size": 36720
+ },
+ "docs/thesis-zh/77-1600.webp": {
+  "v": "mx3yfa34",
+  "size": 60116
+ },
+ "docs/thesis-zh/77-900.webp": {
+  "v": "mx3yhnb0",
+  "size": 42180
+ },
+ "docs/thesis-zh/78-1600.webp": {
+  "v": "mx3yfaej",
+  "size": 61316
+ },
+ "docs/thesis-zh/78-900.webp": {
+  "v": "mx3yhne7",
+  "size": 37098
+ },
+ "docs/thesis-zh/79-1600.webp": {
+  "v": "mx3yfa12",
+  "size": 59108
+ },
+ "docs/thesis-zh/79-900.webp": {
+  "v": "mx3yhnao",
+  "size": 42358
+ },
+ "docs/thesis-zh/80-1600.webp": {
+  "v": "mx3yfa98",
+  "size": 56506
+ },
+ "docs/thesis-zh/80-900.webp": {
+  "v": "mx3yhnct",
+  "size": 40944
+ },
+ "docs/thesis-zh/81-1600.webp": {
+  "v": "mx3yfafr",
+  "size": 51742
+ },
+ "docs/thesis-zh/81-900.webp": {
+  "v": "mx3yhnc5",
+  "size": 32636
+ },
+ "docs/thesis-zh/82-1600.webp": {
+  "v": "mx3yfdt0",
+  "size": 57600
+ },
+ "docs/thesis-zh/82-900.webp": {
+  "v": "mx3yhne8",
+  "size": 43396
+ },
+ "docs/thesis-zh/83-1600.webp": {
+  "v": "mx3yfenf",
+  "size": 63924
+ },
+ "docs/thesis-zh/83-900.webp": {
+  "v": "mx3yhnf4",
+  "size": 46138
+ },
+ "docs/thesis-zh/84-1600.webp": {
+  "v": "mx3yfeh3",
+  "size": 52960
+ },
+ "docs/thesis-zh/84-900.webp": {
+  "v": "mx3yhnhm",
+  "size": 32490
+ },
+ "docs/thesis-zh/85-1600.webp": {
+  "v": "mx3yff3a",
+  "size": 55774
+ },
+ "docs/thesis-zh/85-900.webp": {
+  "v": "mx3yhnhd",
+  "size": 49058
+ },
+ "images/covers/digital-alchemy.mp4": {
+  "v": "mx15uwyj",
+  "size": 3192777
+ },
+ "images/covers/glitch-in-the-hive_1.mp4": {
+  "v": "mx15uwyl",
+  "size": 1344941
+ },
+ "images/covers/glitch-in-the-hive_2.mp4": {
+  "v": "mx15uwyq",
+  "size": 2423323
+ },
+ "images/covers/huan.mp4": {
+  "v": "mx15uwyt",
+  "size": 3194699
+ },
+ "images/covers/laura-korinth-archive.mp4": {
+  "v": "mx15uwyv",
+  "size": 618410
+ },
+ "images/covers/obfuscation-archive.mp4": {
+  "v": "mx15uwyx",
+  "size": 2953934
+ },
+ "images/covers/sony-sie.mp4": {
+  "v": "mx15uwz1",
+  "size": 4967044
+ },
+ "images/covers/wavesync.mp4": {
+  "v": "mx15uwz5",
+  "size": 2566308
+ },
+ "videos/WaveSync-poster.webp": {
+  "v": "mx15uwz9",
+  "size": 42482
+ },
+ "videos/WaveSync.mp4": {
+  "v": "mx15jm1c",
+  "size": 16529151
+ },
+ "videos/huan-poster.webp": {
+  "v": "mx15uwz9",
+  "size": 184238
+ },
+ "videos/huan.mp4": {
+  "v": "mx15j9uy",
+  "size": 15143271
+ }
+}

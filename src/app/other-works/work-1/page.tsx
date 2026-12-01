@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { mediaUrl } from '@/lib/media';
 
 export default function WaveSyncPage() {
   return (
@@ -27,10 +28,10 @@ export default function WaveSyncPage() {
             controls
             controlsList="nodownload nofullscreen noremoteplayback"
             className="w-full rounded-lg shadow-2xl"
-            poster="/videos/WaveSync-poster.webp"
+            poster={mediaUrl('/videos/WaveSync-poster.webp')}
             preload="metadata"
           >
-            <source src="/videos/WaveSync.mp4" type="video/mp4" />
+            <source src={mediaUrl('/videos/WaveSync.mp4')} type="video/mp4" />
             您的浏览器不支持视频播放。
           </video>
         </motion.div>

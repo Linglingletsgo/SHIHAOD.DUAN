@@ -1,5 +1,6 @@
 'use client';
 
+import { mediaUrl } from '@/lib/media';
 import { motion } from 'framer-motion';
 import { useParams, useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
@@ -1215,7 +1216,7 @@ export default function AlbumPage() {
         audioRef.pause();
       }
       
-      const newAudio = new Audio(song.src);
+      const newAudio = new Audio(mediaUrl(song.src));
       newAudio.addEventListener('loadedmetadata', () => {
         setDuration(newAudio.duration);
       });

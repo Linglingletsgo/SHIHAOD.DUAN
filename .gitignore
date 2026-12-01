@@ -106,8 +106,13 @@ temp/
 /.agent/memory.md
 /docs/superpowers/
 
-# 原来这里忽略了 public/videos/huan.mp4 和 WaveSync.mp4（旧的 50MB+ 版本）。
-# 现在它们是重新压缩的网页版（约 15MB），页面直接引用，必须提交；原片在 ~/cover-sources/originals/。
+# 大文件放在 Cloudflare R2（media.dominicduan.com），不进 git：本地放在 public/ 里供开发服务器使用，
+# 改动后运行 `npm run media:sync` 上传并更新 src/data/media-manifest.json（清单要提交）。见 docs/HANDOFF.md。
+/public/audio/
+/public/videos/
+/public/docs/
+/public/images/covers/*.mp4
+/public/images/covers/*.webm
 
 # Local migration snapshots
 /.migration/

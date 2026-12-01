@@ -22,6 +22,7 @@
 
 - 只有用户明确要求时才提交 / 推送。推送 `main` 会触发线上部署。
 - 本仓库设置了 `git config --local core.hooksPath .git/hooks`，用来跳过全局的 20KB 单文件大小 pre-commit hook（用户要求在本项目忽略它）。不要为了这个 hook 拆文件。
+- 大文件不进 git，放在 Cloudflare R2（见第 6 节「媒体文件」）。改了它们要运行 `npm run media:sync`，并提交更新后的 `src/data/media-manifest.json`。
 - 不要提交：macOS 的 `._*` 附属文件、Samba 留下的 `.smbdelete*` 占位文件（已在 `.gitignore`）、`.migration/`（611MB 的 Mac git 恢复快照，保留但忽略）。
 
 ## 2. 运行与预览
@@ -100,6 +101,7 @@ npm run -s build           # 生产构建
 规则写在 `src/data/workCovers.ts`（服务器端扫描文件夹，放文件刷新就生效）：
 
 - 文件名 = 作品 id，例如 `huan.mp4`、`qiang.webp`。
+- **封面视频（mp4 / webm）不进 git**：放进文件夹后，本地开发刷新就能看到；要上线必须运行 `npm run media:sync`（上传到 R2 并更新清单），然后提交清单。线上构建时文件夹里没有视频，`workCovers.ts` 靠 `src/data/media-manifest.json` 知道有哪些视频。静态图（占位图等）仍在 git 里、走 next/image。
 - 支持 mp4 / webm / gif / webp / avif / png / jpg。同一作品多个格式时：**视频 > GIF > 静态图**。
 - 视频旁放一张同名静态图作为占位图（poster），首页模糊背景也用它。
 - 多段视频：`id_1.mp4`、`id_2.mp4`… 按编号依次播放并循环；占位图仍叫 `id.webp`。
@@ -126,6 +128,14 @@ npm run -s build           # 生产构建
 
 `public/images/about/portrait-mono-brick.webp`：原图 `~/cover-sources/about/photo.JPG`，用 `~/cover-sources/about/grade.py`（纯 PIL）调色，方案 B「单色 + 暖色染砖红」；A（纯单色）、C（黑-砖红-纸灰三色）的成品也在那个文件夹。换图时用新文件名（next/image 的压缩缓存按文件名记）。
 
+### PDF 文档：逐页图片
+
+项目页（幻 / 墙 / 灵 / 根）和论文页不再嵌入 PDF（浏览器 PDF 插件糊、卡），改成把每页渲染成图片竖向滚动：`src/components/DocPages.tsx`，图片在 `public/docs/<name>/`（`01-<大宽度>.webp`、`01-<小宽度>.webp`，用 `<img srcset>`，不走 next/image，不占 Vercel 图片优化额度；前两页立即加载，其余懒加载）。
+
+- 生成：`python3 scripts/pdf-to-pages.py <file.pdf> <name> <大宽度> <小宽度> [--text]`。幻灯片用 `2400 1200`；论文这类文字文档用 `1600 900 --text`（大图无损 WebP，文字页无损反而更小更清楚）。
+- 页数和宽高比写在页面里（`doc={{ dir, pages, widths, aspect }}`），换 PDF 后页数变了要一起改。
+- 项目 PDF 原件已移到 `~/cover-sources/originals/public/pdfs/`；论文 PDF 仍在 `public/pdfs/`，论文页上有「打开 PDF」链接。
+
 ### 技能页更新日期
 
 `src/data/skills/meta.json` 的 `updatedAt`（YYYY-MM-DD）。改技能数据时一起更新；`.agent/skills/curate-skills-inventory/` 的流程里已经写了这一步。
@@ -133,10 +143,21 @@ npm run -s build           # 生产构建
 ## 6. 性能
 
 - 所有图片原图已转 WebP 并限制尺寸（GLITCH 剧照 2560px、音乐封面 ≤2000px、开场图 3840px）。`next.config.ts` 里 `images.formats` 优先 AVIF。
-- 项目页视频（`public/videos/huan.mp4`、`WaveSync.mp4`）是重新压缩的网页版（约 15MB，带声音），配 WebP 占位图。
+- 项目页视频（`public/videos/huan.mp4`、`WaveSync.mp4`）是重新压缩的网页版（约 15MB，带声音），配 WebP 占位图；和音频一样放在 R2。
 - `images.qualities: [50, 75, 90]`、`images.localPatterns: [{ pathname: '/**' }]`（允许封面地址带 `?v=`）。
 - 入口页预加载首页资源（见第 3 节）。直接打开 `/home` 不经过预加载。
-- 音频（约 94MB MP3）和 PDF（约 13MB）是点开才加载，没有动。
+- 音频（约 94MB MP3）是点开才加载。PDF 改成逐页图片（见第 5 节），共约 37MB，按需懒加载。
+
+### 媒体文件：Cloudflare R2（2026-12-01 起）
+
+- 网页继续放 Vercel；大文件放在 R2 存储桶 `dominicduan-media`，公开域名 `https://media.dominicduan.com`（域名在 Cloudflare 上，R2 绑定了自定义域名）。
+- 放在 R2 上的：`public/audio/`、`public/videos/`、`public/docs/`、`public/images/covers/*.mp4|webm`。这些路径在 `.gitignore` 里，**本地这份 + R2 那份就是全部副本**（原片另在 `~/cover-sources/`）。论文 PDF（`public/pdfs/`）仍在 git 里、由 Vercel 提供，因为要 `X-Robots-Tag: noindex` 头。
+- 代码里统一用 `mediaUrl('/audio/…')`（`src/lib/media.ts`）：开发环境返回原路径（开发服务器直接读 `public/`），生产构建指向 `media.dominicduan.com`。`NEXT_PUBLIC_MEDIA_BASE` 可以覆盖（设成空字符串 = 生产构建也用本地文件）。
+- 同步：`npm run media:sync`（`scripts/media-sync.mjs`，无依赖，自己算 S3 签名）。按修改时间增量上传，`--dry` 只列出、`--all` 全部重传、`--prune` 删除 R2 上本地已经没有的。会写 `src/data/media-manifest.json`，要提交。
+- 缓存：封面视频地址带 `?v=修改时间`，R2 上设一年 + immutable；其他文件缓存一天（替换同名文件最多一天生效，急的话在 Cloudflare 里清缓存）。R2 根目录有 `robots.txt` 禁止收录。
+- 凭据：`~/.config/dominicduan/r2.env`（权限 600；R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY / R2_BUCKET），token 只有这个存储桶的读写权限。不要打印、不要提交。
+- 全站的 `Cross-Origin-Embedder-Policy: require-corp` 已去掉（它会挡住 media 域名上的视频 / 音频 / 图片，站内也没有需要它的功能）；COOP 保留。
+- 验证线上效果的办法：把 `git ls-files -co --exclude-standard` 的文件复制到临时目录，`npm ci` 后 `next build && next start`，这和 Vercel 看到的一样（没有大文件）。
 
 ## 7. 素材存档（仓库外）
 

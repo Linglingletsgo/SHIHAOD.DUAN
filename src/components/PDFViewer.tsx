@@ -1,6 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import DocPages, { type DocSource } from './DocPages';
+import { mediaUrl } from '@/lib/media';
 
 interface ProcessFile {
   title: string;
@@ -10,7 +12,8 @@ interface ProcessFile {
 interface PDFViewerProps {
   title: string;
   description?: string;
-  pdfUrl?: string;
+  /** PDF 拆成的逐页图片（见 DocPages） */
+  doc?: DocSource;
   videoUrl?: string;
   /** 视频加载前显示的画面 */
   videoPoster?: string;
@@ -18,7 +21,7 @@ interface PDFViewerProps {
 }
 
 const PDFViewer = ({
-  pdfUrl,
+  doc,
   title,
   description,
   videoUrl,
@@ -52,41 +55,16 @@ const PDFViewer = ({
           </motion.div>
         )}
 
-        {/* PDF查看器 - 使用object */}
-        {pdfUrl && (
+        {/* PDF 拆成的逐页图片，竖向滚动 */}
+        {doc && (
           <motion.div
             className="mb-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
+            onContextMenu={(e) => e.preventDefault()}
           >
-            <div className="flex justify-center">
-              <object
-                data={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&pagemode=none&bgcolor=e5e5e5`}
-                type="application/pdf"
-                className="w-full h-[800px]"
-                style={{
-                  userSelect: 'none',
-                  WebkitUserSelect: 'none',
-                  MozUserSelect: 'none',
-                  msUserSelect: 'none',
-                  border: 'none',
-                  outline: 'none',
-                  backgroundColor: 'var(--color-black)',
-                  margin: 0,
-                  padding: 0
-                }}
-                onContextMenu={(e) => e.preventDefault()}
-                onDragStart={(e) => e.preventDefault()}
-              >
-                <p className="text-zinc-400 text-center py-8">
-                  您的浏览器不支持PDF显示，请
-                  <a href={pdfUrl} className="text-blue-400 hover:text-blue-300 ml-1">
-                    点击这里下载PDF
-                  </a>
-                </p>
-              </object>
-            </div>
+            <DocPages doc={doc} label={title} sizes="(min-width: 1280px) 1248px, calc(100vw - 32px)" />
           </motion.div>
         )}
 
@@ -107,10 +85,10 @@ const PDFViewer = ({
                     controls
                     controlsList="nodownload nofullscreen noremoteplayback"
                     className="w-full rounded-lg shadow-lg"
-                    poster={videoPoster}
+                    poster={videoPoster && mediaUrl(videoPoster)}
                     preload="metadata"
                   >
-                    <source src={videoUrl} type="video/mp4" />
+                    <source src={mediaUrl(videoUrl)} type="video/mp4" />
                     您的浏览器不支持视频播放。
                   </video>
                 </div>
