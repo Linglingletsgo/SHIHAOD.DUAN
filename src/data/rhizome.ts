@@ -146,11 +146,14 @@ const PASSAGES: readonly Passage[] = [
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const isLatin = (s: string) => /^[A-Za-z0-9]/.test(s);
 
+/** 不区分大小写：每个字母展开成 [aA]（不用 (?i:…)——Vercel 构建用的 Node 不支持正则局部修饰符） */
+const caseless = (body: string) => body.replace(/[A-Za-z]/g, (c) => `[${c.toLowerCase()}${c.toUpperCase()}]`);
+
 /** 每个别名一个正则片段；工具 / 作品区分大小写、按整词；概念不区分大小写、按词首 */
 function aliasPattern(term: Term, alias: string) {
   const body = escape(alias);
   if (!isLatin(alias)) return body;
-  return term.kind === 'concept' ? `(?<![\\w])(?i:${body})[\\w-]*` : `(?<![\\w.])${body}(?![\\w])`;
+  return term.kind === 'concept' ? `(?<![\\w])${caseless(body)}[\\w-]*` : `(?<![\\w.])${body}(?![\\w])`;
 }
 
 type Matcher = { regex: RegExp; termOfGroup: string[] };
