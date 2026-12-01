@@ -31,11 +31,15 @@ export default function SkillsLanguageShell({ children, initialDiscipline = 'all
   return (
     <SkillsViewContext value={{ discipline, setDiscipline }}>
       <div className="skills-language-shell" data-locale={locale} data-discipline={discipline}>
-        <div className="mb-10 flex justify-end gap-2" role="group" aria-label="Language / 语言">
-          {(['en', 'zh'] as const).map((value) => (
-            <button key={value} type="button" aria-pressed={locale === value} onClick={() => setLocale(value)} className="rounded border border-zinc-700 px-3 py-2 font-mono text-xs text-zinc-300 transition-colors hover:border-zinc-400 hover:text-white aria-pressed:border-zinc-200 aria-pressed:text-white">
-              {value === 'zh' ? '中文' : 'EN'}
-            </button>
+        {/* 语言切换：纯文字，当前语言是黑字，另一个是灰字 */}
+        <div className="mb-8 flex justify-end gap-3 font-mono text-xs tracking-widest" role="group" aria-label="Language / 语言">
+          {(['en', 'zh'] as const).map((value, i) => (
+            <span key={value} className="flex gap-3">
+              {i > 0 && <span className="text-zinc-600" aria-hidden="true">/</span>}
+              <button type="button" aria-pressed={locale === value} onClick={() => setLocale(value)} className="text-zinc-500 transition-colors hover:text-zinc-100 aria-pressed:text-zinc-100">
+                {value === 'zh' ? '中文' : 'EN'}
+              </button>
+            </span>
           ))}
         </div>
         {children}

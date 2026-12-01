@@ -30,6 +30,7 @@ export const disciplineShortName: Readonly<Partial<Record<DisciplineId, string>>
   'ai-web-software': 'AI & Web',
   'computing-infrastructure': 'Computing',
   'research-sustainability': 'Research & Critical Practice',
+  'life-practical': 'Life & Practical',
 };
 
 export const works: readonly Work[] = [

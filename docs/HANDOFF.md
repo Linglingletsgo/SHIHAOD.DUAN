@@ -1,7 +1,7 @@
 # 交接文档
 
 > 这是本项目唯一的交接文档。更新时直接改这份，不要另建新的交接文件。
-> 最后更新：2026-11-29
+> 最后更新：2026-11-30
 
 ## 1. 先读这里
 
@@ -16,7 +16,7 @@
 |---|---|
 | `main` | 当前线上版本：2026-11 的整体改版 + 媒体优化 + 入口预加载 + 新简介 |
 | `archive/main-before-redesign` | 改版合并前的旧 `main`（`e216c8e`），只做存档 |
-| `codex/plateau-archive-design-system` | 改版开发分支，已全部合并进 `main`，可以删除 |
+| `codex/plateau-archive-design-system` | 改版开发分支，已合并；本地和远端都已删除（2026-11-30） |
 
 ### 提交规则
 
@@ -51,9 +51,9 @@ npm run -s build           # 生产构建
 | 路径 | 文件 | 说明 |
 |---|---|---|
 | `/` | `src/app/page.tsx` + `Landing.tsx` | 入口页（LiquidEther 背景 + 打字名字）。点击后显示进度条，预加载首页资源再进入 `/home`（最多等 8 秒，至少显示 0.6 秒） |
-| `/home` | `src/app/home/page.tsx` + `HomeView.tsx` | 开场图 + 简介；往下纯上下滚动，每屏一个 3 级作品；右侧是贯穿全高的 3D 根茎网进度条（`NetworkProgress.tsx`，React Three Fiber） |
-| `/works` | `src/app/works/page.tsx` + `WorksRhizome.tsx` | 全屏生成式根茎图：作品 ↔ 学科的关系随机生长。可拖动节点重长根须、光标是养分、悬停显示封面（砖红「分析框」） |
-| `/skills` | `src/app/skills/*` | 双语技能索引，顶部显示最后更新日期 |
+| `/home` | `src/app/home/page.tsx` + `HomeView.tsx` | 开场图 + 简介；往下纯上下滚动，每屏一个 3 级作品；右侧是贯穿全高的 3D 根茎网进度条（`NetworkProgress.tsx`，React Three Fiber）：画布铺满屏高、右边伸出屏幕一截、左边缘渐隐；主根上下各延长 `EXTEND` 伸到画外，取景只按作品段（`HEIGHT`） |
+| `/works` | `src/app/works/page.tsx` + `WorksRhizome.tsx` | 全屏生成式根茎图：作品 ↔ 学科的关系随机生长。可拖动节点重长根须、光标是养分、悬停显示封面（砖红「分析框」）；触屏上第一次点作品显示封面并点亮根须，第二次点才进入，点空白处收起 |
+| `/skills` | `src/app/skills/*` | 双语技能索引（2026-11-30 按当前设计系统重做）：顶部等宽读数（技能数 / 类型 / 学科 / 最后更新）；学科筛选是砖红 ○/● 标签，和能力类型目录合在一个索引区；每条技能带编号、砖红学科标签（点一下就按该学科筛选）和「知识 / 工具」读数行。筛选靠 `globals.css` 里按 `data-discipline` / `data-disciplines` 隐藏的规则，只作用于带 `data-disciplines` 的 `article` / `li` |
 | `/about` | `src/app/about/page.tsx` | 调色人像（分析框）+ 简介 + 联系方式列表 |
 | 其他 | `src/app/projects/*`、`other-works/*`、`music/*`、`research/*`、`misc/*` | 各作品详情页，沿用旧版式（颜色随全局主题变成浅色） |
 
@@ -149,10 +149,7 @@ npm run -s build           # 生产构建
 
 - [ ] 首页简介文案 `introCopy` 待用户提供。
 - [ ] RightClick 没有封面。
-- [ ] SonySIE 的视频源只有 1280px，比其他封面软。
-- [ ] Obfuscation Identity Archive 的录屏里有鼠标指针。
-- [ ] GLITCH 第 1 段封面视频带烧录字幕。
+- 封面的小瑕疵（SonySIE 源只有 1280px、Obfuscation 录屏有鼠标指针、GLITCH 第 1 段带烧录字幕）：用户 2026-11-30 说不需要处理。
 - [ ] `public/images/covers/.smbdelete…`（32MB）是 Samba 删除占用文件时留下的占位，已被 git 忽略；共享盘释放后手动删除。
-- [ ] `codex/plateau-archive-design-system` 分支已合并，可以删除。
 - [ ] 作品详情页（幻墙灵根、Glitch、Sony、WaveSync、音乐、论文）还是旧版式，只有颜色跟着变了；如果要统一风格，这是下一块。
 - 旧的 `docs/design-system.md`（记录改版前的纯黑设计）已删除，当前设计系统见第 4 节。
